@@ -117,7 +117,7 @@ A.render=function(...args){
   <button class="bag1733-search" type="button" ${A.attr('go',{route:'U04'})} aria-label="搜索商品">${icon('bag2075/search')}</button>
   <img class="bag1733-wordmark" src="assets/bag2194/imgContainer.svg" alt="Vuori">
   <div class="bag1733-capsule" aria-label="微信小程序菜单">
-   <span><img src="assets/pdp2075/menu-more.png.webp?v=20261029-images-all" alt=""></span><i aria-hidden="true"></i><span><img src="assets/pdp2075/menu-close.png.webp?v=20261029-images-all" alt=""></span>
+   <span><img src="assets/pdp2075/menu-more.png.webp?v=20261130-pages" alt=""></span><i aria-hidden="true"></i><span><img src="assets/pdp2075/menu-close.png.webp?v=20261130-pages" alt=""></span>
   </div>
  `;
 

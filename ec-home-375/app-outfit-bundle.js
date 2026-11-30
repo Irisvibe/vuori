@@ -3,10 +3,51 @@
 const A=window.VuoriApp,S=A.state,H=A.actions,e=A.esc;
 let draft=null;
 const available=(p,row,size)=>!p.retired&&p.price!=null&&A.skuStock(p,row.color,size)>0;
+function renderItem(row,index){
+ const product=A.product(row.pid);
+ const colors=product.colors.map(([name,tone],color)=>`
+  <button type="button" style="--tone:${e(tone)}" ${A.attr('ob-color',{index,color})}
+   aria-label="${e(name)}" aria-pressed="${row.color===color}" ${row.selected?'':'disabled'}><i></i></button>`).join('');
+ const sizes=product.sizes.map(size=>`
+  <button type="button" ${A.attr('ob-size',{index,size})} aria-pressed="${row.size===size}"
+   ${row.selected&&available(product,row,size)?'':'disabled'}>${e(size)}</button>`).join('');
+
+ return `<article class="ob-item">
+  <div class="ob-summary">
+   <button type="button" class="ob-check" ${A.attr('ob-toggle',{index})} aria-pressed="${row.selected}"
+    aria-label="${row.selected?'不选':'选中'}${e(product.cn)}"></button>
+   <img src="assets/${e(product.image)}" alt="${e(product.cn)}">
+   <div><h3>${e(product.cn)}</h3>${A.productPrice(product.price,product.compareAtPrice)}</div>
+  </div>
+  <div class="ob-options">
+   <p class="ob-color-label">颜色：<span>${e(product.colors[row.color][0])}</span></p>
+   <div class="ob-colors" role="group" aria-label="${e(product.cn)}颜色">${colors}</div>
+   <div class="ob-size-heading">
+    <p>尺码：<span>${e(row.size||'请选择')}</span></p>
+    <button type="button" ${A.attr('ob-guide',{index})}>尺码指南</button>
+   </div>
+   <div class="ob-sizes vui-size-targets" role="group" aria-label="${e(product.cn)}尺码">${sizes}</div>
+  </div>
+ </article>`;
+}
+
 function draw(focus){
- const dialog=document.querySelector('#ux-sheet'),scroll=dialog.querySelector('.ob-items')?.scrollTop||0;
- const selected=draft.rows.filter(x=>x.selected),ready=selected.length&&selected.every(r=>r.size&&available(A.product(r.pid),r,r.size));
- A.openSheet('搭配一键加购',`<div class="ob-panel" data-component="outfit-bundle" data-node-id="2075:24826">${window.VuoriQuickBuy.renderClose(()=>A.attr('close-sheet'))}<div class="ob-items">${draft.rows.map((r,i)=>{const p=A.product(r.pid);return `<article class="ob-item ${r.selected?'':'ob-unselected'}"><div class="ob-summary"><button class="ob-check" ${A.attr('ob-toggle',{index:i})} aria-pressed="${r.selected}" aria-label="${r.selected?'不选':'选中'}${e(p.cn)}"></button><img src="assets/${e(p.image)}" alt="${e(p.cn)}"><div><h3>${e(p.cn)}</h3><p>${e(p.colors[r.color][0])}</p>${A.productPrice(p.price,p.compareAtPrice)}<p class="ob-quantity">数量 1</p></div></div><div class="ob-options"><div class="ob-colors" aria-label="${e(p.cn)}颜色">${p.colors.map(([name,tone],color)=>`<button style="--tone:${tone}" ${A.attr('ob-color',{index:i,color})} aria-label="${e(name)}" aria-pressed="${r.color===color}" ${r.selected?'':'disabled'}><i></i></button>`).join('')}</div><div class="ob-size-heading"><span>尺码${r.size?' · '+e(r.size):''}</span><button ${A.attr('ob-guide',{index:i})}>尺码指南</button></div><div class="ob-sizes vui-size-targets" aria-label="${e(p.cn)}尺码">${p.sizes.map(size=>`<button ${A.attr('ob-size',{index:i,size})} aria-pressed="${r.size===size}" ${r.selected&&available(p,r,size)?'':'disabled'}>${e(size)}</button>`).join('')}</div></div></article>`}).join('')}</div><div class="ob-footer"><p class="ob-error" role="status" aria-live="polite">${e(draft.error||(!selected.length?'请至少选择一件单品':!ready?'请为每件选中单品选择尺码':''))}</p><div class="ob-total"><span>已选 ${selected.length} 件</span><strong>合计 ${A.money(selected.reduce((sum,r)=>sum+(A.product(r.pid).price||0),0))}</strong></div><button class="ob-submit" ${A.attr('ob-submit')} ${ready?'':'disabled'}>确认加购（${selected.length}）</button></div></div>`);
+ const dialog=document.querySelector('#ux-sheet');
+ const scroll=dialog.querySelector('.ob-items')?.scrollTop||0;
+ const selected=draft.rows.filter(row=>row.selected);
+ const ready=selected.length>0&&selected.every(row=>row.size&&available(A.product(row.pid),row,row.size));
+ const total=selected.reduce((sum,row)=>sum+(A.product(row.pid).price||0),0);
+ const status=draft.error||(!selected.length?'请至少选择一件单品':!ready?'请为每件选中单品选择尺码':'');
+
+ A.openSheet('搭配一键加购',`<div class="ob-panel" data-component="outfit-bundle" data-node-id="2243:27796">
+  ${window.VuoriQuickBuy.renderClose(()=>A.attr('close-sheet'),'assets/plp-filter-close.svg')}
+  <div class="ob-items">${draft.rows.map(renderItem).join('')}</div>
+  <div class="ob-footer">
+   <p class="ob-error" role="status" aria-live="polite">${e(status)}</p>
+   <div class="ob-total"><span>已选 ${selected.length} 件</span><strong>合计 ${A.money(total)}</strong></div>
+   <button type="button" class="ob-submit" ${A.attr('ob-submit')} ${ready?'':'disabled'}>确认加购（${selected.length}）</button>
+  </div>
+ </div>`);
  dialog.querySelector('.ob-items').scrollTop=scroll;
  if(focus)dialog.querySelector(focus)?.focus({preventScroll:true});
 }

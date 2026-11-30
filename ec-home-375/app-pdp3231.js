@@ -1,0 +1,13 @@
+/* PDP 3231:31076 + its dedicated large-image gallery 3233:32130. */
+(function(){const A=VuoriApp,root='assets/pdp3231/',file=n=>root+n+'.png.webp?v=20261130-pages';
+const p={id:'pdp3231-demo',name:'DreamKnit™',cn:'女士柔软阔腿长裤',image:'pdp3231/zoom-imgRectangle1134260035.png.webp?v=20261130-pages',price:980,gender:'女士',category:'上装',fabric:'DreamKnit',scene:'日常',stock:8,sizes:['XXS','XS','S','M','L'],colors:[['樱桃深红','#4a1627'],['French Roast','#392623'],['Black','#978181'],['Ink','#172024'],['Oasis Blue','#95b8cc']],designDemo:true};
+const crop=(name,cls,alt)=>`<div class="pdp3231-crop ${cls}"><img src="${file(name)}" alt="${alt}" loading="lazy"></div>`;
+p.pdpConfig={demo:true,sizeGuideReport:true,autoExpandInfo:true,styleCode:'LW334AS22',limit:8,tags:[],extraGroups:[],media:Array.from({length:5},(_,i)=>({type:'image',src:file('zoom-imgRectangle'+(1134260035+i)),alt:'连帽衫商品穿着影像 '+(i+1)})),previewImages:Array.from({length:5},(_,i)=>file('zoom-imgRectangle'+(1134260035+i))),previewSource:'3233:32130',colorTextures:['imgRadioButtonFrenchRoastWomensTaikaSnowBibFrenchRoastWaterproofSnowBibVuori','imgSwatchAppearance','imgSwatchAppearance1','imgSwatchAppearance2','imgSwatchAppearance3'].map(file),richSections:[
+ {title:'商品信息',open:false,html:`<div class="pdp3231-information">${crop('imgSlice61','pdp3231-info-first','Halo Mini Full Zip Hoodie 商品介绍、面料与细节')}${crop('imgSlice71','pdp3231-info-second','商品不同颜色的模特展示')}</div>`},
+ {title:'洗涤建议',open:false,html:crop('img42','pdp3231-care','洗涤说明、日常养护与收纳建议')},
+ {title:'购物须知',open:false,html:crop('img51','pdp3231-shopping','购物须知：购物须知、退换货说明、关于色差与顾客服务')}
+],recommendIds:['halo'],recommendationHTML:`<section class="pdp3231-recommend" id="pdp-recommended-look" tabindex="-1"><h3>搭配推荐</h3><div class="pdp3231-look"><img src="${file('imgRectangle1134260040')}" alt="完整搭配" loading="lazy"><img src="${file('imgRectangle1134260041')}" alt="搭配上装" loading="lazy"><img src="${file('imgRectangle1134260042')}" alt="搭配长裤" loading="lazy"></div></section><section class="pdp3231-recommend"><h3>同系列推荐</h3><button class="pdp3231-series" ${A.attr('go',{route:'U03',params:JSON.stringify({title:'Halo 系列',series:'Halo'})})}><img src="${file('imgFrame2147217535')}" alt="探索 Halo 系列" loading="lazy"></button></section>`};
+p.pdpConfig.skus=p.colors.flatMap((_,color)=>p.sizes.map((size,index)=>({id:`${p.id}:${color}:${size}`,color,size,price:p.price,stock:index===0?0:8,arrivalSupported:true,limit:8,image:'assets/'+p.image,extra:{}})));
+if(!A.D.products.some(item=>item.id===p.id))A.D.products.push(p);
+A.extraPopularIds=[...new Set([p.id,...(A.extraPopularIds||[])])];
+})();

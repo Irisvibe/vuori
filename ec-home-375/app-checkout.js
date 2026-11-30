@@ -13,7 +13,7 @@ const currentOrder=()=>orderById(A.q('id'));
 const address=A.checkoutAddress=()=>S.addresses.find(item=>item.id===S.selectedAddress)||S.addresses.find(item=>item.default)||S.addresses[0];
 const go=(route,params={})=>attr('go',{route,params:JSON.stringify(params)});
 const icon=name=>`<img src="assets/checkout2271/${name}.svg" alt="">`;
-const wechatMethod=()=>`<div class="checkout-method"><span>${icon('wechat')}微信支付</span>${icon('check')}</div>`;
+const wechatMethod=(confirmation=false)=>`<div class="checkout-method"><span>${confirmation?'<img src="../ui-library/assets/checkout-confirmation/wechat.svg" alt="">':icon('wechat')}微信支付</span>${confirmation?'<img src="../ui-library/assets/checkout-confirmation/radio-on.svg" alt="已选择微信支付" data-component="VUORI Spec/Radio · On">':icon('check')}</div>`;
 const skuKey=item=>JSON.stringify([item.pid,Number(item.color??0),item.size,Object.entries(item.extra||{}).sort()]);
 const skuQuantities=items=>{
  const quantities=new Map();
@@ -77,7 +77,7 @@ function checkoutItem(item){
   ${image?`<img src="${esc(image)}" alt="${esc(product.cn)}">`:''}
   <div class="ux-item-info">
    <h4 class="checkout-item-name">${esc(item.name||product?.name||'商品')}${product?.cn?`<span>${esc(product.cn)}</span>`:''}</h4>
-   ${specs.length?`<p class="checkout-item-spec">${esc(specs.join(' / '))}</p>`:''}
+   ${specs.length?`<p class="checkout-item-spec">${specs.map((text,i)=>`<span class="${i===0?'checkout-spec-color':'checkout-spec-size'}">${i?' / ':''}${esc(text)}</span>`).join('')}</p>`:''}
    <div class="checkout-item-price">${A.productPrice(price,original)}<span class="checkout-item-qty">× ${esc(item.qty)}</span></div>
    ${original>price?'<span class="checkout-offer">商品优惠</span>':''}
   </div>
@@ -92,41 +92,40 @@ V.U10=()=>{
  const draft=drafts.get(items);
  const value=draft?.quote||quote(items,S.coupon);
  const quantity=items.reduce((sum,item)=>sum+Number(item.qty),0);
- return `<div class="ux-page checkout-page" data-node-id="2271:34742">
+ return `<div class="ux-page checkout-page checkout-confirmation" data-node-id="2894:21532">
   ${A.heading('确认订单')}
-  <section class="ux-section">
-   <h3>配送地址</h3>
-   <div class="checkout-row-surface checkout-address">
+  <section class="ux-section checkout-delivery">
+   <div class="checkout-section-heading"><h3>配送地址</h3><button class="checkout-address-wechat" ${attr('address-wechat')}>微信授权</button></div>
+   <div class="checkout-row-surface checkout-address ${noAddress?'is-empty':'has-address'}" data-component="VUORI Spec/Address Card">
     <button class="ux-listrow checkout-address-main" ${attr('checkout-address-list')}>
-     ${noAddress?'<span>添加地址</span>':`<span><strong>${esc(selected.name)}</strong><span class="checkout-address-phone">${esc(selected.phone.replace(/(\d{3})\d{4}/,'$1 **** '))}</span>${selected.default?'<small class="checkout-offer">默认</small>':''}
+     ${noAddress?'<span>添加收货地址</span>':`<span><strong>${esc(selected.name)}</strong><span class="checkout-address-phone">${esc(selected.phone.replace(/(\d{3})\d{4}/,'$1 **** '))}</span>${selected.default?'<small class="checkout-offer">默认</small>':''}
      <span class="checkout-address-detail">${esc(selected.region+' '+selected.detail)}</span></span>`}${icon('address-next')}
     </button>
-    <button class="checkout-address-wechat" ${attr('address-wechat')}>微信授权</button>
    </div>
    ${state==='undeliverable'?A.notice('当前地址暂不支持配送，请更换收货地址。'):''}
   </section>
   <section class="ux-section checkout-products">
    <div class="checkout-products-heading"><h3>订单商品</h3><span>${quantity} 件商品</span></div>
-   ${items.length?items.map(checkoutItem).join(''):'<p class="ux-muted">请先选择需要结算的商品。</p>'}
+   <div class="checkout-product-list" data-component="VUORI Spec/Product Row · Order">${items.length?items.map(checkoutItem).join(''):'<p class="ux-muted">请先选择需要结算的商品。</p>'}</div>
    ${value.orderDiscount?`<span class="checkout-offer">演示满 ${money(rules.orderThreshold)} 减 ${money(rules.orderDiscount)}</span>`:''}
   </section>
+  <section class="ux-section checkout-discounts"><h3>优惠</h3>${checkoutCouponChooser(items,value,draft)}</section>
   <section class="ux-section checkout-pricing">
    <h3>订单金额</h3>
-   <button class="ux-listrow checkout-row-surface checkout-coupon" ${attr('coupons',{select:'1'})}><span>优惠券</span><span>${esc(value.couponDiscount?(draft?.coupon||S.coupon)?.name:'选择优惠券')}${icon('coupon-next')}</span></button>
    ${amountRows(value,true)}
    <p class="ux-note ux-spaced">演示运费为 ${money(rules.shipping)}，用券前满 ${money(rules.freeShippingThreshold)} 免配送费。</p>
   </section>
   <section class="ux-section checkout-payment-method">
    <h3>支付方式</h3>
-   ${wechatMethod()}
+   ${wechatMethod(true)}
   </section>
-  <div class="ux-bottom checkout-bottom" data-node-id="2271:34868">
+  <div class="ux-bottom checkout-bottom" data-component="VUORI Spec/Checkout Bar">
    <div class="checkout-consent">
     <input class="ux-check" id="checkout-terms" type="checkbox" aria-labelledby="checkout-terms-copy" ${acceptedTerms.has(items)?'checked':''}>
     <span id="checkout-terms-copy"><label for="checkout-terms">我已仔细阅读并同意VUORI</label><button type="button" ${go('U42',{doc:'purchase'})}>使用条款</button>和<button type="button" ${go('U42',{doc:'returns'})}>退换货政策</button></span>
    </div>
-   <div class="checkout-footer-summary" data-node-id="2273:34979"><span>共${quantity}件</span><strong id="checkout-pay-amount">合计 ${money(value.total)}</strong></div>
-   <button class="ux-btn" type="button" aria-describedby="checkout-pay-amount" data-node-id="2271:34881" ${attr('submit-order')} ${canSubmit(items)?'':'disabled'}>立即支付</button>
+   <div class="checkout-submit-row"><div class="checkout-footer-summary"><span>共 ${quantity} 件商品</span><strong id="checkout-pay-amount">合计 ${money(value.total)}</strong></div>
+   <button class="ux-btn" type="button" aria-describedby="checkout-pay-amount" data-component="VUORI Spec/Button · Primary" ${attr('submit-order')} ${canSubmit(items)?'':'disabled'}>立即支付</button></div>
   </div>
  </div>`;
 };
@@ -143,31 +142,64 @@ const demoCode='DEMO100';
 const codeCoupon={id:'demo-code',name:'演示券码 DEMO100',amount:100,threshold:800,online:true,status:'可用'};
 const couponItems=()=>A.route.id==='U09'?A.selectedItems():S.checkoutItems;
 const activeCoupon=()=>A.route.id==='U09'?A.bagCoupon():S.coupon;
+function couponOption(label,{id,hint='',checked=false,disabled=false}){
+ return `<button type="button" class="ux-listrow checkout-coupon-option" data-component="VUORI Spec/Radio" ${attr('pick-coupon',{id})} aria-pressed="${checked}" ${disabled?'disabled':''}>
+  <span>${esc(label)}${hint?`<br><small class="ux-note">${esc(hint)}</small>`:''}</span>${checked?A.icon('check'):''}
+ </button>`;
+}
+function couponCodeForm(selected){
+ return `<form class="ux-form ux-gap" data-form="checkout-coupon-code">
+  ${A.field('优惠券码','code',selected?.id===codeCoupon.id?demoCode:'',{placeholder:'输入优惠券码',maxlength:30})}
+  <p class="ux-note">演示券码 ${demoCode}，用券前满 ¥800 减 ¥100。</p>
+  <p class="ux-error" data-error role="status"></p>
+  <button class="ux-btn" type="submit">使用券码</button>
+ </form>`;
+}
+function checkoutCouponChooser(items,value,draft){
+ const selected=value.couponDiscount?(draft?.coupon||S.coupon):null;
+ if(draft)return `<div class="ux-listrow checkout-row-surface checkout-coupon"><span>优惠券</span><span>${esc(selected?.name||'未使用')}</span></div>`;
+ const available=D.coupons.map(coupon=>({coupon,discount:quote(items,coupon).couponDiscount}))
+  .filter(({discount})=>discount>0);
+ const canEnterCode=quote(items,codeCoupon).couponDiscount>0;
+ const canSelect=available.length>0||Boolean(selected);
+ if(!canSelect&&!canEnterCode){
+  return '<div class="ux-listrow checkout-row-surface checkout-coupon"><span>优惠券</span><span>暂无可用优惠券</span></div>';
+ }
+ return `<details class="checkout-coupon-disclosure">
+  <summary class="ux-listrow checkout-row-surface checkout-coupon" data-component="VUORI Spec/Info Row" data-node-id="2742:14"><span>优惠券</span><span>${esc(selected?.name||(canSelect?'选择优惠券':'输入优惠券码'))}<img src="../ui-library/assets/checkout-confirmation/info-expand.svg" alt=""></span></summary>
+  <div class="checkout-coupon-panel">
+   ${canSelect?`<div class="checkout-sheet-options checkout-row-surface">
+    ${couponOption('不使用优惠券',{id:'none',checked:!selected})}
+    ${available.map(({coupon,discount})=>couponOption(coupon.name,{id:coupon.id,hint:`可减 ${money(discount)}`,checked:selected?.id===coupon.id})).join('')}
+    ${selected?.id===codeCoupon.id?couponOption(codeCoupon.name,{id:codeCoupon.id,checked:true}):''}
+   </div>`:'<p class="ux-note">暂无可用优惠券</p>'}
+   ${canEnterCode?couponCodeForm(selected):''}
+  </div>
+ </details>`;
+}
 function setCoupon(coupon){
- if(A.route.id==='U09'||S.checkoutSource==='bag')S.bagCoupon=coupon;
- if(A.route.id==='U10')S.coupon=coupon;
- A.closeSheet(true);
+ const checkout=A.route.id==='U10';
+ if(checkout&&drafts.has(S.checkoutItems))return;
+ if(!checkout||S.checkoutSource==='bag')S.bagCoupon=coupon;
+ if(checkout)S.coupon=coupon;
+ else A.closeSheet(true);
  A.render(false);
+ if(checkout)A.$('.checkout-coupon-disclosure > summary')?.focus({preventScroll:true});
 }
 H.coupons=()=>{
- if(!['U09','U10'].includes(A.route.id))return;
+ if(A.route.id!=='U09')return;
  const items=couponItems(),selected=activeCoupon();
  const accounts=S.member?D.coupons.map(coupon=>{
   const discount=quote(items,coupon).couponDiscount;
   const hint=discount?`可减 ${money(discount)}`:!coupon.online?'仅限门店使用':coupon.status!=='可用'?'优惠券不可用':'未满足使用门槛';
-  return `<button class="ux-listrow" ${attr('pick-coupon',{id:coupon.id})} ${discount?'':'disabled'}><span>${esc(coupon.name)}<br><small class="ux-note">${esc(hint)}</small></span>${selected?.id===coupon.id?A.icon('check'):''}</button>`;
+  return couponOption(coupon.name,{id:coupon.id,hint,checked:selected?.id===coupon.id,disabled:!discount});
  }).join(''):'<p class="ux-note ux-spaced">登录后可选择账户优惠券。</p>';
- A.openSheet('选择优惠券',`<div class="checkout-sheet-options checkout-row-surface"><button class="ux-listrow" ${attr('pick-coupon',{id:'none'})}><span>不使用优惠券</span>${!selected?A.icon('check'):''}</button>${accounts}</div>
-  <form class="ux-form ux-gap" data-form="checkout-coupon-code">
-   ${A.field('优惠券码','code',selected?.id===codeCoupon.id?demoCode:'',{placeholder:'输入优惠券码',maxlength:30})}
-   <p class="ux-note">演示券码 ${demoCode}，用券前满 ¥800 减 ¥100。</p>
-   <p class="ux-error" data-error role="status"></p>
-   <button class="ux-btn" type="submit">使用券码</button>
-  </form>`);
+ A.openSheet('选择优惠券',`<div class="checkout-sheet-options checkout-row-surface">${couponOption('不使用优惠券',{id:'none',checked:!selected})}${accounts}</div>${couponCodeForm(selected)}`);
 };
 H['pick-coupon']=data=>{
  if(!['U09','U10'].includes(A.route.id))return;
  if(data.id==='none'){setCoupon(null);return;}
+ if(A.route.id==='U10'&&data.id===codeCoupon.id&&S.coupon?.id===codeCoupon.id){setCoupon(S.coupon);return;}
  const coupon=S.member?D.coupons.find(item=>item.id===data.id):null;
  if(quote(couponItems(),coupon).couponDiscount)setCoupon(coupon);
 };
@@ -253,6 +285,27 @@ H['submit-order']=()=>{
  A.go(paymentRoute,{id:order.id},true);
 };
 
+function paymentTime(remaining){
+ const seconds=Math.max(0,Math.ceil(remaining/1000));
+ return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60]
+  .map(value=>String(value).padStart(2,'0')).join(':');
+}
+let paymentTimer;
+function startPaymentTimer(order){
+ const clock=A.$('[data-payment-countdown]');
+ if(!clock)return;
+ const tick=()=>{
+  const remaining=order.reservationUntil-Date.now();
+  if(remaining<=0||order.status!=='待支付'){
+   A.render(false);
+   return;
+  }
+  clock.textContent=paymentTime(remaining);
+  paymentTimer=setTimeout(tick,remaining%1000||1000);
+ };
+ paymentTimer=setTimeout(tick,0);
+}
+
 V[paymentRoute]=()=>{
  if(!S.member)return `<div class="ux-page">${A.gate()}</div>`;
  const order=currentOrder();
@@ -260,14 +313,12 @@ V[paymentRoute]=()=>{
  if(!order)return `<div class="ux-page">${A.empty('未找到订单','请返回订单列表查看。','go',{route:'U14'},'查看订单')}</div>`;
  const pending=order.paymentResult==='pending'&&order.status==='待支付';
  const payable=order.status==='待支付'&&!pending;
- const reservedUntil=order.reservationUntil&&new Date(order.reservationUntil).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});
- return `<div class="ux-page checkout-page">
-  ${A.heading('微信支付')}
-  <section class="ux-section checkout-payment-amount"><div class="checkout-row-surface"><p>应付金额</p><strong>${money(order.total)}</strong>${A.orderMetadata(order)}</div></section>
-  <section class="ux-section"><h3>支付方式</h3>${wechatMethod()}
-  <p class="ux-note ux-spaced">${pending?'支付结果确认中，请先查询订单状态。':payable&&reservedUntil?'库存预锁至 '+reservedUntil+'，请在此之前完成支付。':order.status==='已关闭'?'订单已关闭。':'订单状态：'+esc(order.status)}</p>
-  <p class="ux-note">本页为支付演示。</p></section>
-  <div class="ux-bottom checkout-bottom">${payable?A.button('微信支付','checkout-pay',{id:order.id}):pending?A.button('查询支付结果','query-payment',{id:order.id}):A.button('查看订单','go',{route:'U15',params:JSON.stringify({id:order.id})})}</div>
+ const remaining=payable&&order.reservationUntil>0?order.reservationUntil-Date.now():null;
+ const formatted=Number(order.total).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ return `<div class="ux-page checkout-page payment-design" data-node-id="2894:21694">
+  <section class="payment-design-summary"><p class="payment-design-amount"><span>¥</span><strong>${formatted}</strong></p>${remaining!==null?`<p class="payment-design-time">剩余支付时间 <span data-payment-countdown role="timer">${paymentTime(remaining)}</span></p>`:`<p class="payment-design-time">${pending?'支付结果确认中':order.status==='已关闭'?'订单已关闭':esc(order.status)}</p>`}</section>
+  <section class="payment-design-method"><span><img src="assets/payment2894/imgFrame.svg" alt="">微信支付</span><img src="assets/payment2894/imgText.svg" alt="已选择微信支付"></section>
+  <div class="ux-bottom payment-design-bottom"><div class="payment-design-total"><span>待支付</span><strong>${money(order.total)}</strong></div>${payable?A.button('去支付','checkout-pay',{id:order.id}):pending?A.button('查询支付结果','query-payment',{id:order.id}):A.button('查看订单','go',{route:'U15',params:JSON.stringify({id:order.id})})}</div>
  </div>`;
 };
 
@@ -363,24 +414,34 @@ const render=A.render;
 const system=A.$('.system');
 const defaultSystem=system.innerHTML;
 A.render=function(...args){
+ clearTimeout(paymentTimer);
  const {id,params}=A.parse();
  const wechatAddress=id==='U11'&&params.wechat==='1';
  const addressPage=['U11','U12'].includes(id)&&!wechatAddress;
  const active=wechatAddress||addressPage||['U10','U13',paymentRoute].includes(id);
  document.body.classList.toggle('checkout-mode',active);
+ document.body.classList.toggle('payment-design-mode',id===paymentRoute);
+ document.body.classList.toggle('checkout-confirmation-mode',id==='U10');
  document.body.classList.toggle('wechat-address-mode',wechatAddress);
  document.body.classList.toggle('address-management-mode',addressPage);
- if(!active&&system.querySelector('.checkout-system-icons'))system.innerHTML=defaultSystem;
+ if(!active&&system.querySelector('.checkout-system-icons,.payment-system-icons'))system.innerHTML=defaultSystem;
  render(...args);
+ if(id===paymentRoute)startPaymentTimer(currentOrder());
  if(!active)return;
  system.innerHTML=`<span class="time">9:41</span><span class="checkout-system-icons">${icon('signal')}${icon('wifi')}${icon('battery')}</span>`;
+ if(id===paymentRoute&&A.$('.payment-design')){
+  const image=name=>`<img src="assets/payment2894/${name}.svg" alt="">`;
+  system.innerHTML=`<span class="time">9:41</span><span class="payment-system-icons">${image('imgIcon')}${image('imgIcon1')}${image('imgIcon2')}</span>`;
+  A.$('#app-header').innerHTML=`<div class="payment-nav-left"><button ${attr('back')} aria-label="返回">${image('img')}</button><i></i><button ${attr('root',{route:'U01'})} aria-label="首页">${image('imgVector')}</button></div>${image('imgGroup')}<div class="payment-nav-menu" aria-label="微信小程序菜单">${image('imgIcon3')}<i></i>${image('imgIcon4')}</div>`;
+  return;
+ }
  if(wechatAddress){
   A.$('#app-header').innerHTML=`<button type="button" ${attr('back')} aria-label="返回">${icon('back')}</button><strong>我的地址</strong><button type="button" ${attr('address-form')} aria-label="添加新地址"><span class="wechat-address-plus">${A.icon('plus')}</span></button>`;
   return;
  }
  if(addressPage){
   A.$('#app-header').innerHTML=`<button class="address-nav-back" ${attr(id==='U12'?'address-form-back':'back')} aria-label="返回">${icon('back')}</button>
-   <img class="address-nav-brand" src="assets/wordmark.png.webp?v=20261029-images-all" alt="Vuori">
+   <img class="address-nav-brand" src="assets/wordmark.png.webp?v=20261130-pages" alt="Vuori">
    <div class="checkout-nav-menu" aria-label="微信小程序菜单">${icon('menu')}<i aria-hidden="true"></i>${icon('exit')}</div>`;
   const form=A.$('#app-content .address-form');
   if(form)A.syncAddressForm(form);
@@ -390,6 +451,7 @@ A.render=function(...args){
   <button ${attr('back')} aria-label="返回">${icon('back')}</button><i aria-hidden="true"></i>
   <button ${attr('root',{route:'U01'})} aria-label="首页"><img src="assets/bag2075/header-home.svg" alt=""></button>
  </div>
+ ${id==='U10'?'<img class="checkout-wordmark" src="assets/wordmark.png.webp?v=20261130-pages" alt="Vuori">':''}
  <div class="checkout-nav-menu" aria-label="微信小程序菜单">${icon('menu')}<i aria-hidden="true"></i>${icon('exit')}</div>`;
 };
 

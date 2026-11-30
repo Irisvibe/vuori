@@ -22,7 +22,7 @@ H['remove-history']=({value},button)=>{
  }
 };H['load-more']=()=>{S.pageSize=Math.max(6,S.pageSize)+4;A.render(false)};
 A.listFilterKeys=['tag','gender','category','subcategory','size','color','fabric','scene','price','stock'];
-A.listFilterLabel=(key,value)=>key==='stock'?'仅看有货':key==='price'&&value==='under800'?'¥ 800 以下':value;
+A.listFilterLabel=(key,value)=>key==='stock'?'仅看有货':key==='price'&&value==='under800'?'¥800 以下':value;
 A.listMerchandisingTags=()=>{
  const sets=A.Catalog?.sets()||{};
  return {
@@ -114,7 +114,7 @@ H['clear-filters']=()=>{
  A.go('U03',params,true);
 };
 H.sort=()=>A.openSheet('商品排序',`<div class="ux-stack">${['综合排序','上新优先','价格从低到高','价格从高到低'].map(v=>`<button class="ux-listrow" ${A.attr('sort-apply',{value:v})}><span>${v}</span>${A.q('sort','综合排序')===v?A.icon('check'):''}</button>`).join('')}</div>`);H['sort-apply']=d=>A.go('U03',{...A.route.params,sort:d.value},true);
-A.skuStock=(p,color,size,state=A.q('state'))=>{if(!p.stock||p.retired||state==='soldout'||state==='retired')return 0;if(color===1&&size==='XS')return 0;return Math.min(5,p.stock)};
+A.skuStock=(p,color,size,state=A.q('state'))=>{if(!p.stock||p.retired||p.unavailableColors?.includes(Number(color))||state==='soldout'||state==='retired')return 0;if(color===1&&size==='XS')return 0;return Math.min(5,p.stock)};
 A.quickBuyTitle=p=>/[A-Za-z]/.test(p.cn)?p.cn:(p.name.split(' ')[0]+' '+p.cn);
 A.skuHTML=()=>{const o=A.sku,p=A.product(o.pid),unknown=p.price==null||A.q('state')==='price-error',stock=A.skuStock(p,o.color,o.size);return window.VuoriQuickBuy.render({title:A.quickBuyTitle(p),price:unknown?null:p.price,previousPrice:p.compareAtPrice,image:'assets/'+p.image,colors:p.colors,color:o.color,sizes:p.sizes,size:o.size,disabledSizes:p.sizes.filter(s=>!A.skuStock(p,o.color,s)),error:unknown?'无法获取价格，暂不可购买':o.error||'',unavailable:unknown||!stock,confirmLabel:o.index!=null?'确认修改':o.mode==='buy'?'立即购买':'加入购物袋',attrs:(action,data)=>A.attr(({close:'close-sheet',color:'sku-color',guide:'size-guide',size:'sku-size',confirm:'sku-confirm'})[action],data||{})})};
 A.openSKU=focus=>{A.openSheet('选择商品规格',A.skuHTML());if(focus){const buttons=[...document.querySelectorAll('#ux-sheet [data-ux]')],b=buttons.find(b=>b.dataset.ux===focus.action&&(!focus.key||b.dataset[focus.key]===String(focus.value)));(b&&!b.disabled?b:b?.parentElement.querySelector('button:not(:disabled)'))?.focus({preventScroll:true})}};
@@ -187,14 +187,14 @@ H['address-form-back']=()=>{
 };
 const canChooseWechatAddress=()=>S.member&&['U10','U11','U12'].includes(A.route.id);
 const wechatAddressFormValues=address=>({
- ...A.addressNameParts(address),phone:address.phone,region:address.region,detail:address.detail
+ ...A.addressNameParts(address),fullName:address.name,wechatSelected:'1',phone:address.phone,region:address.region,detail:address.detail
 });
 function fillAddressForm(form,address){
  const fields=form.elements;
  if(![...fields.region.options].some(option=>option.value===address.region)){
   fields.region.add(new Option(address.region,address.region));
  }
- for(const [key,value] of Object.entries(wechatAddressFormValues(address)))fields[key].value=value;
+ for(const [key,value] of Object.entries(wechatAddressFormValues(address)))if(fields[key])fields[key].value=value;
  A.formError(form,'');
  A.syncAddressForm(form);
 }
@@ -309,7 +309,7 @@ H.coach=d=>{const a=A.activity(d.id);A.openSheet('教练介绍',`<h3>${a.coach}<
 H.sessions=d=>{const a=A.activity(d.id);A.sessionActivity=a.id;A.openSheet('日期与场次',`<p>${a.name}</p><div class="ux-specs ux-gap"><button class="selected">${a.date}</button></div><div class="ux-stack ux-gap"><button class="ux-listrow" ${A.attr('choose-session',{id:a.id,value:a.date+' '+a.time})} ${a.mode==='upcoming'?'disabled':''}><span>${a.time}</span><span>${a.mode==='upcoming'?'未开放':a.mode==='full'?'候补':'可预约'}</span></button><button class="ux-listrow" disabled><span>14:00–16:00</span><span class="ux-note">已截止</span></button></div><p class="ux-note ux-gap">日期、场次及开放规则均为演示，不生成实际名额。</p>`)};H['choose-session']=d=>{S.session={aid:d.id,label:d.value};A.closeSheet(true);if(A.sessionContinue){A.sessionContinue=false;A.requireMember('U25',{id:d.id,wait:A.sessionWait?'1':'0'})}else A.render(false)};H['activity-book']=d=>{A.sessionContinue=true;A.sessionWait=A.q('state')==='full'||A.activity(d.id).mode==='full';H.sessions(d)};H['booking-open']=d=>{const b=S.bookings.find(b=>b.aid===d.id&&['未使用','候补中'].includes(b.status));A.requireMember(b?.status==='候补中'?'U29':'U28',b?{id:b.id}:{})};H['activity-rules']=()=>A.openSheet('活动须知',`<p>请确认参与信息真实准确，并按活动通知到场。</p><p class="ux-note ux-spaced">候补转正、取消截止、爽约处罚及签到窗口仍待业务确认；本原型不会新增固定期限。</p>`);H.subscribe=()=>A.openSheet('订阅活动更新',`<p>开启提醒后，及时了解社区活动信息。</p><p class="ux-note ux-spaced">此处展示订阅说明，真实系统授权由微信原生面板承接。本地不发起订阅。</p>${A.button('知道了','close-sheet',{},'ux-gap')}`);
 H['booking-filter']=d=>A.go('U27',{type:d.value},true);H['cancel-booking']=d=>A.confirm('取消预约 / 候补','请先核对正式活动的取消规则。确认后仅取消这条本地体验记录。','cancel-booking-confirm',{id:d.id});H['cancel-booking-confirm']=d=>{const b=S.bookings.find(x=>x.id===d.id);if(b)b.status='已取消';A.closeSheet(true);A.render(false);A.toast('体验记录已取消')};H['waitlist-promote']=d=>{let b=S.bookings.find(x=>x.id===d.id);if(!b){b={id:'ACT-PROMOTED',aid:'surf',status:'未使用'};S.bookings.push(b)}b.status='未使用';A.go('U28',{id:b.id})};
 H['coupon-filter']=d=>A.go('U35',{status:d.value},true);H['store-city']=()=>A.openSheet('选择城市',`<div class="ux-stack">${['全部','深圳','上海','北京'].map(x=>`<button class="ux-listrow" ${A.attr('store-city-choose',{value:x})}>${x}</button>`).join('')}</div>`);H['store-city-choose']=d=>A.go('U37',{city:d.value},true);H['store-location']=()=>A.openSheet('定位与门店',`<p>允许定位可帮助查找附近门店，也可手动选择城市。</p><p class="ux-note ux-spaced">本原型不访问设备位置。以下仅体验同意与拒绝后的界面。</p><div class="ux-sheet-footer">${A.button('暂不定位','go',{route:'U37',params:JSON.stringify({state:'location-denied'})},'outline')}${A.button('体验深圳门店','go',{route:'U37',params:JSON.stringify({city:'深圳'})})}</div>`);H['store-navigation']=()=>A.openSheet('门店导航',`<p>正式小程序将通过原生地图展示准确地址。</p><p class="ux-note ux-spaced">当前为示例地址，不发起导航。</p>`);H['store-phone']=()=>A.openSheet('联系门店',`<p>正式门店电话待资料确认。</p><p class="ux-note ux-spaced">原生拨号界面由设备提供；此处不会拨打电话。</p>`);H.advisor=()=>A.openSheet('专属顾问',`<p>扫码或通过企业微信联系专属顾问。</p><div class="ux-code-demo" aria-label="非有效企微二维码的演示图"></div><p class="ux-note">演示顾问码，不可扫码添加。正式二维码由门店系统提供。</p>`);H.support=()=>A.openSheet('有什么可以帮你？',`${A.row('商品与尺码咨询','support-topic',{value:'商品与尺码咨询'})}${A.row('订单 / 配送 / 售后','support-topic',{value:'订单与售后'})}${A.row('社区活动咨询','support-topic',{value:'社区活动咨询'})}<p class="ux-note ux-gap">本地原型仅展示服务入口，不发送客服消息。</p>`);H['support-topic']=d=>A.openSheet(d.value,`<p>请通过正式商城的在线客服或门店顾问获取帮助。</p><p class="ux-note ux-spaced">这里展示咨询说明，不连接外部客服服务。</p>`);
-H.media=d=>A.openSheet('图片预览',`<img src="assets/${e(d.image)}" alt="商品或内容大图" style="width:100%;max-height:70vh;object-fit:contain">`);H.video=()=>A.openSheet('品牌影片',`<video controls playsinline preload="metadata" poster="assets/hero.png.webp?v=20261029-images-all" src="assets/brand-film.mp4" style="width:100%"></video>`);
+H.media=d=>A.openSheet('图片预览',`<img src="assets/${e(d.image)}" alt="商品或内容大图" style="width:100%;max-height:70vh;object-fit:contain">`);H.video=()=>A.openSheet('品牌影片',`<video controls playsinline preload="metadata" poster="assets/hero.png.webp?v=20261130-pages" src="assets/brand-film.mp4" style="width:100%"></video>`);
 H['send-code']=(d,el)=>{const form=el.closest('form'),phone=form.elements.phone.value.trim();if(!/^1\d{10}$/.test(phone)){A.formError(form,'请输入正确的 11 位手机号');return;}A.formError(form,'');S.codeSent=Date.now();let seconds=60;el.disabled=true;el.textContent=seconds+'s 后重发';clearInterval(A.codeTimer);A.codeTimer=setInterval(()=>{seconds--;if(!el.isConnected||seconds<=0){clearInterval(A.codeTimer);if(el.isConnected){el.disabled=false;el.textContent='重新获取'}}else el.textContent=seconds+'s 后重发'},1000);A.toast('演示验证码：123456')};
 A.canReturn=order=>['待收货','待评价','已完成'].includes(order?.status);
 A.refundLines=order=>{
@@ -391,8 +391,10 @@ A.handleForm=async(form)=>{const values=Object.fromEntries(new FormData(form)),t
   }
   if(!demo&&A.q('choose'))S.addressChoice=item.id;
   A.clearFormDraft();
-  H['address-form-back']();
-  A.toast('地址已保存');
+  if(values.wechatSelected==='1'&&A.q('choose')){
+   H['address-choose']({id:item.id});
+   A.toast('已确认配送地址');
+  }else{H['address-form-back']();A.toast('地址已保存');}
   return;
  }
  if(type==='activity-filters'){A.go('U23',{...A.route.params,city:values.city,status:values.status},true);return;}

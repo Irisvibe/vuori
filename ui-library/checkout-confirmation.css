@@ -1,0 +1,80 @@
+/* Confirmation checkout · DESIGN.md / Figma 2894:21406 and 2894:21532.
+   Shared implementation of Spec Address, Order Row, Info Row and Checkout Bar. */
+.checkout-confirmation{font-family:var(--vui-semantic-font-family);font-synthesis:none}
+.checkout-confirmation>.ux-pad>h2{font-size:16px;line-height:22px;font-weight:500}
+.checkout-confirmation>.ux-section{padding:16px var(--vui-semantic-space-gutter);border-color:var(--vui-semantic-color-divider)}
+.checkout-confirmation .ux-section h3{font-size:12px;line-height:16px;font-weight:500;margin:0}
+.checkout-confirmation .ux-section>h3{margin-bottom:12px}
+.checkout-confirmation .checkout-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.checkout-confirmation .checkout-address-wechat{padding:0;font-weight:400}
+.checkout-confirmation .checkout-address{border-radius:var(--vui-primitive-radius-subtle)}
+.checkout-confirmation .checkout-address-main{width:100%;padding:12px;justify-content:space-between;gap:12px;font-size:12px;line-height:16px;min-height:var(--vui-component-checkout-confirm-info-height)}
+.checkout-confirmation .checkout-address.has-address .checkout-address-main{min-height:var(--vui-component-checkout-confirm-address-height);padding:16px}
+.checkout-confirmation .checkout-address-main>span:first-child{min-width:0;flex:1}
+.checkout-confirmation .checkout-address-main strong{display:block;font-weight:500}
+.checkout-confirmation .checkout-address-phone{margin:8px 0 0;font-weight:400}
+.checkout-confirmation .checkout-address-detail{margin-top:8px;line-height:16px;color:var(--vui-semantic-color-text-secondary)}
+.checkout-confirmation .checkout-address .checkout-offer{margin-inline-start:8px}
+.checkout-confirmation .checkout-products-heading{min-height:16px;margin-bottom:12px}
+.checkout-confirmation .checkout-product-list{background:var(--vui-semantic-color-surface-raised)}
+.checkout-confirmation .checkout-item{min-height:var(--vui-component-checkout-confirm-row-height);padding:4px 0;gap:8px}
+.checkout-confirmation .checkout-item+.checkout-item{margin-top:12px}
+.checkout-confirmation .checkout-item>img{width:var(--vui-component-checkout-confirm-image-width);height:var(--vui-component-checkout-confirm-image-height);flex:none;object-fit:cover;border-radius:0}
+.checkout-confirmation .checkout-item-info{min-width:0}
+.checkout-confirmation .checkout-item .checkout-item-spec{font-size:10px;line-height:14px;margin-top:8px}
+.checkout-confirmation .checkout-item-price{margin-top:8px;font-size:12px;line-height:16px}
+.checkout-confirmation .checkout-offer{font-size:10px;line-height:14px;font-weight:400;border-radius:2px}
+.checkout-confirmation .checkout-item .checkout-offer{margin-top:6px}
+.checkout-confirmation .checkout-discounts .checkout-coupon{min-height:var(--vui-component-checkout-confirm-info-height);font-size:12px;line-height:16px;border:0;border-radius:var(--vui-primitive-radius-subtle)}
+.checkout-confirmation .checkout-coupon-panel{margin-top:8px}
+.checkout-confirmation .checkout-coupon-panel>.checkout-row-surface>.ux-listrow{gap:12px;min-height:52px;font-size:12px;line-height:16px}
+.checkout-confirmation .checkout-coupon-panel .ux-form{gap:8px}
+.checkout-confirmation .checkout-coupon-panel .ux-field{gap:8px}
+.checkout-confirmation .checkout-coupon-panel .ux-field input{height:44px;min-height:44px;border-color:var(--vui-semantic-color-border);font-size:12px;line-height:16px}
+.checkout-confirmation .checkout-coupon-panel .ux-btn{height:44px;min-height:44px;font-size:12px;line-height:16px;font-weight:500;border-radius:var(--vui-primitive-radius-subtle)}
+.checkout-confirmation .checkout-coupon-panel .ux-note,.checkout-confirmation .checkout-pricing>.ux-note{font-size:10px;line-height:14px;color:var(--vui-semantic-color-text-secondary)}
+.checkout-confirmation .checkout-pricing .ux-money-row{min-height:var(--vui-component-checkout-confirm-amount-row-height);margin-top:8px;font-size:12px;line-height:16px;align-items:center}
+.checkout-confirmation .checkout-pricing .ux-money-row.total{padding-top:12px;margin-top:12px;min-height:40px}
+.checkout-confirmation .checkout-pricing .ux-money-row.total strong{font-size:16px;line-height:22px;font-weight:500}
+.checkout-confirmation .checkout-pricing .checkout-discount{color:var(--vui-primitive-color-danger)}
+.checkout-confirmation .checkout-method{min-height:44px;line-height:16px;font-size:12px}
+.checkout-confirmation .checkout-method>span{gap:8px}
+.checkout-confirmation .checkout-bottom{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:16px 16px max(16px,env(safe-area-inset-bottom));background:var(--vui-semantic-color-surface-raised);border:0;box-shadow:none}
+.checkout-confirmation .checkout-consent{align-items:center;min-height:16px;font-size:10px;line-height:14px;gap:8px}
+.checkout-confirmation .checkout-consent>span{min-width:0;flex:1;overflow-wrap:anywhere}
+.checkout-confirmation .checkout-consent .ux-check{position:relative;width:16px;height:16px;flex:none;border:0;border-radius:0;background:transparent}
+.checkout-confirmation .checkout-consent .ux-check::before{content:'';position:absolute;inset:2px;border:1px solid var(--vui-semantic-color-border);border-radius:2px}
+.checkout-confirmation .checkout-consent .ux-check:checked{background:transparent}
+.checkout-confirmation .checkout-consent .ux-check:checked::before{background:var(--vui-semantic-color-text);border-color:var(--vui-semantic-color-text)}
+.checkout-confirmation .checkout-consent .ux-check:checked::after{content:'';position:absolute;left:3.4px;top:4.5px;width:9.1667px;height:6.8333px;background:url('assets/checkout-confirmation/check.svg') center no-repeat}
+.checkout-confirmation .checkout-submit-row{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.checkout-confirmation .checkout-footer-summary{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex:none;width:100%;max-width:none;min-width:0;height:16.5px;color:var(--vui-semantic-color-text-secondary)}
+.checkout-confirmation .checkout-footer-summary>span{font-size:10px;line-height:14px;font-weight:400}
+.checkout-confirmation .checkout-footer-summary strong{font-size:12px;line-height:16px;font-weight:500;color:var(--vui-semantic-color-text)}
+.checkout-confirmation .checkout-submit-row>.ux-btn{flex:none;width:100%;min-width:0;height:44px;min-height:44px;font-size:12px;line-height:16px;font-weight:500;background:var(--vui-semantic-color-text);color:var(--vui-primitive-color-snow);border-radius:var(--vui-primitive-radius-subtle)}
+.checkout-confirmation .checkout-submit-row>.ux-btn:disabled{opacity:1;background:var(--vui-semantic-color-border);color:var(--vui-primitive-color-snow);cursor:default}
+.checkout-confirmation .checkout-submit-row>.ux-btn:not(:disabled):active{background:var(--vui-primitive-color-pressed)}
+.checkout-confirmation-mode #app-header{position:relative;justify-content:space-between}
+.checkout-confirmation-mode .checkout-wordmark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:83px;height:auto;pointer-events:none}
+.checkout-confirmation-mode .checkout-nav-menu{margin-left:auto}
+.checkout-confirmation .checkout-coupon-option>svg{display:none}
+.checkout-confirmation .checkout-coupon-option::after{content:'';width:16px;height:16px;box-sizing:border-box;flex:none;border:1px solid var(--vui-semantic-color-border);border-radius:50%}
+.checkout-confirmation .checkout-coupon-option[aria-pressed=true]::after{border:0;background:url('assets/checkout-confirmation/radio-on.svg') center no-repeat}
+
+
+/* DESIGN.md v1.1 order row and language-specific metadata styles. */
+.checkout-confirmation .checkout-product-list{padding:12px}
+.checkout-confirmation .checkout-item{padding:0;min-height:104px}
+.checkout-confirmation .checkout-item .checkout-spec-color{font-family:'Aktiv Grotesk','Noto Sans CJK SC';font-weight:100}
+.checkout-confirmation .checkout-item .checkout-spec-size{font-family:'Aktiv Grotesk','Noto Sans CJK SC';font-weight:300}
+
+/* Latest Figma Info Row 2742:14: plain white, no stroke. */
+.checkout-confirmation .checkout-discounts .checkout-coupon{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;min-height:52px;font-weight:400;background:var(--vui-primitive-color-white);border:0}
+.checkout-confirmation .checkout-coupon>span:first-child{flex:0 0 80px}
+.checkout-confirmation .checkout-coupon>span:last-child{flex:1;min-width:0;justify-content:flex-end;overflow-wrap:anywhere;color:var(--vui-semantic-color-text-muted);font-weight:400}
+.checkout-confirmation .checkout-coupon>span:last-child img{width:auto;height:auto;max-width:none}
+.checkout-confirmation .checkout-coupon-disclosure>summary:focus-visible{outline:1px solid var(--vui-semantic-color-text);outline-offset:2px}
+/* User annotation · 2026-11-23: confirmation-page left navigation capsule. */
+.checkout-confirmation-mode #app-header .checkout-nav-left{border-color:#f2f2ee}
+/* User annotation: product rows are separated by spacing only. */
+.checkout-confirmation .checkout-products .checkout-item+.checkout-item{border-top:0}

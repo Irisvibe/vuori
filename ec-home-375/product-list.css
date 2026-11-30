@@ -11,3 +11,13 @@
 .plp-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .plp-results{padding:0 16px 24px;display:grid;gap:16px}
 .plp-results .ux-empty{padding-block:32px}
+
+/* Fabric landing · Figma 2894:13970. */
+.plp-fabric-hero{height:var(--vui-component-plp-hero-height,233px)}
+.plp-fabric-hero h1:not(.plp-visually-hidden){font-size:24px;line-height:30px;letter-spacing:0;font-weight:500}
+.plp-fabric-hero .plp-fabric-light{font-weight:300}
+.plp-fabric-hero sup{font-weight:300;font-size:13.2px;line-height:1;vertical-align:baseline}
+.plp-page[data-lp="fabric"] .plp-tabs{gap:0;white-space:nowrap;scroll-padding-inline:16px}
+.plp-page .plp-sortbar img{width:auto;height:auto;max-width:none}
+.plp-mode .pdp-system-icons img{width:auto;height:auto;max-height:12px}
+.plp-mode .pdp-search>.pdp-source-icon{width:auto;height:auto;max-width:none}

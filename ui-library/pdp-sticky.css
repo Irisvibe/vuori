@@ -1,0 +1,9 @@
+/* Figma 3290:12305 · forty-pixel category row below the shared EC header. */
+.page>.pdp-section-tabs{position:absolute;left:0;right:0;z-index:7;height:32px;padding:0 16px;display:flex;align-items:center;gap:24px;background:#f8f8f8;overflow-x:auto;scrollbar-width:none}
+.page>.pdp-section-tabs[hidden]{display:none}
+.pdp-section-tabs::-webkit-scrollbar{display:none}
+.pdp-section-tabs button{height:32px;flex:none;padding:0;border:0;background:none;color:#c6c6c6;font-size:12px;line-height:16px;font-weight:400;white-space:nowrap;cursor:pointer}
+.pdp-section-tabs button[aria-current=location]{color:#333;font-weight:500}
+.pdp-section-tabs button:focus-visible{outline:1px solid #333;outline-offset:-2px}
+.page>.pdp-back-top{bottom:148px}
+.page>.pdp-back-top>img{display:block;width:auto;height:auto;max-width:none}

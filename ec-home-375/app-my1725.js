@@ -3,17 +3,16 @@
 const A=window.VuoriApp,S=A.state,D=A.D,e=A.esc;
 const originalAssets=new Set([
  'imgArrowBack','imgIconFrame','imgIconFrame1','imgIconFrame2','imgIconFrame3','imgIconFrame4',
- 'imgVector','imgVector1','imgImageVuori','imgVuoriWordmarkWhite3','imgSvgImgGroup2Svg'
+ 'imgVector','imgVector1'
 ]);
 function img(name,alt=''){
  const directory=originalAssets.has(name)?'my1725':'my2178';
- const extension=name==='imgImageVuori'||name==='imgBackground'?'png.webp':'svg';
- return `<img src="assets/${directory}/${name}.${extension}" alt="${alt}">`;
+ return `<img src="assets/${directory}/${name}.svg" alt="${alt}">`;
 }
 const go=(id,auth=true,params={})=>A.attr(auth?'member-go':'go',{route:id,params:JSON.stringify(params)});
 const arrow=()=>`<span class="m1725-arrow">${img('imgArrowBack')}</span>`;
 const statArrow=()=>`<span class="m1725-stat-arrow">${img('imgVector1170')}</span>`;
-const currentAsset=(name)=>`<img src="assets/my2256/${name}.svg" alt="">`;
+const currentAsset=name=>`<img src="assets/my2256/${name}.svg?v=20261130-pages" alt="">`;
 function row(label,id,auth=true,params={},icon=''){
  const iconMarkup=icon?`<span class="m1725-service-icon">${icon}</span>`:'';
  return `<button class="m1725-row" ${go(id,auth,params)}><span class="m1725-icon-label">${iconMarkup}${label}</span>${arrow()}</button>`;
@@ -40,15 +39,16 @@ A.actions['my2256-service-page']=({index})=>{
 const returnsIcon=()=>`<span class="m1725-return-icon">${img('imgIconFrame3')}<span class="m1725-return-front">${img('imgVector')}</span><span class="m1725-return-redo">${img('imgIconFrame4')}</span><span class="m1725-return-lid">${img('imgVector1')}</span></span>`;
 const chrome=()=>`<div class="m1725-chrome">
  <div class="m1725-status"><span>9:41</span><div class="m1725-system-icons">${img('imgCellularConnection')}${img('imgWifi')}<span class="m1725-battery"><i></i>${img('imgCap')}</span></div></div>
- <header class="m1725-header">${img('imgVector2','vuori')}<div class="m1725-capsule" aria-label="微信小程序菜单">${img('imgFill43')}<i></i>${img('imgSvgImgGroup2Svg')}</div></header>
+ <header class="m1725-header">${!S.member?`<button class="m1725-guest-home" ${A.attr('root',{route:'U01'})} aria-label="首页">${currentAsset('imgImage')}</button>`:''}${img('imgVector2','vuori')}<div class="m1725-capsule" aria-label="微信小程序菜单">${img('imgFill43')}<i></i>${currentAsset('imgGroup2')}</div></header>
 </div>`;
 function stats(){
+ const activities=S.bookings.length;
  const favorites=D.products.filter(product=>A.PDP.liked.has(product.id)).length;
  const coupons=D.coupons.filter(coupon=>coupon.status==='可用'||coupon.status==='待使用').length;
  return `<section class="m1725-card m1725-stats" aria-label="我的常用服务" data-node-id="2256:32366">
-  ${[['我的收藏','U40',favorites],['我的券包','U35',coupons]].map(([label,route,count])=>
-   `<button ${go(route)}><b>${S.member?count:'—'}</b><span>${label}${statArrow()}</span></button>`
-  ).join('<i aria-hidden="true"></i>')}
+  ${[['我的活动','U27',activities],['我的收藏','U40',favorites],['我的券包','U35',coupons]].map(([label,route,count])=>
+   `<button ${go(route)}><b>${S.member?count:0}</b><span>${label}${statArrow()}</span></button>`
+  ).join('')}
  </section>`;
 }
 const orderShortcuts=[
@@ -63,39 +63,24 @@ const orders=()=>`<section class="m1725-card m1725-orders" data-node-id="2256:32
   `<button ${go(icon==='returns'?'U17':'U14',true,{status})}><span class="m1725-order-icon">${icon==='returns'?returnsIcon():img(icon)}</span><span>${label}</span></button>`
  ).join('')}</div>
 </section>`;
-const activityShortcuts=[
- ['未使用','unused',{status:'未使用'}],
- ['候补','waitlist',{type:'候补'}],
- ['已取消','cancelled',{status:'已取消'}],
- ['已核销','redeemed',{status:'已核销'}],
- ['已失效','expired',{status:'已失效'}]
-];
-const activities=()=>`<section class="m1725-card m1725-activities" data-node-id="2378:15484">
- <div class="m1725-section-head"><h2>我的活动</h2><button ${go('U27')} aria-label="全部活动">${arrow()}</button></div>
- <div class="m1725-order-grid m1725-activity-grid">${activityShortcuts.map(([label,icon,params])=>
-  `<button ${go('U27',true,params)}><span class="m1725-order-icon"><img src="assets/my-activities/${icon}.svg?v=2" width="24" height="24" alt=""></span><span>${label}</span></button>`
- ).join('')}</div>
-</section>`;
-A.views.U30=()=>`<div class="m1725-screen" data-node-id="2256:32332">
+A.views.U30=()=>`<div class="m1725-screen ${S.member?'':'m1725-guest'}" data-node-id="2256:32332">
  ${chrome()}
  <div class="m1725-identity" data-enter>
   <div class="m1725-profile">
    <span class="m1725-avatar">${S.member&&S.profile.avatar?`<img class="m1725-avatar-photo" src="${e(S.profile.avatar)}" alt="">`:currentAsset('imgLayer1')}</span>
-   <div class="m1725-profile-copy"><h1>${S.member?`<span lang="en">Hi, </span>${e(S.profile.nickname)}`:'登录 / 注册'}</h1>${S.member?'':'<p id="m1725-profile-hint">登录注册 可享更多权益</p>'}</div>
+   <div class="m1725-profile-copy"><h1>${S.member?`<span lang="en">Hi, </span>${e(S.profile.nickname)}`:'欢迎您'}</h1>${S.member?'':'<p id="m1725-profile-hint">登录注册 可享更多权益</p>'}</div>
    <button class="m1725-profile-action" ${S.member?go('U33'):A.attr('auth-my')} aria-label="${S.member?'编辑个人资料':'登录注册'}" ${S.member?'':'aria-describedby="m1725-profile-hint"'}></button>
   </div>
   ${S.member?`<button class="m1725-code" ${go('U34')} aria-label="会员码">${img('imgQrCode')}</button>`:''}
  </div>
  <div class="m1725-content">
-  ${stats()}
-  ${orders()}
-  ${activities()}
+  ${S.member?stats()+orders():''}
   <section class="m1725-card m1725-services" data-node-id="2256:32459">
-   ${row('个人信息','U33',true,{},img('imgGroup1912056197'))}
-   ${row('地址管理','U11',true,{},currentAsset('address-management'))}
+   ${S.member?row('个人信息','U33',true,{},img('imgGroup1912056197')):''}
+   ${S.member?row('地址管理','U11',true,{},currentAsset('imgGroup1')):''}
    ${row('门店列表','U37',false,{},img('imgGroup1912056225'))}
   </section>
-  ${pages()}
+  ${S.member?pages():`<section class="m1725-card m1725-policies" aria-label="政策">${row('退换货政策','U42',false,{doc:'returns'})}${row('使用条款','U42',false,{doc:'purchase'})}${row('隐私政策','U42',false,{doc:'privacy'})}</section><section class="m1725-card m1725-guest-follow"><button class="m1725-row" ${A.attr('myef-follow')}><span class="m1725-icon-label"><img class="m1725-wechat-icon" src="assets/checkout2271/wechat.svg" alt="">关注 Vuori 公众号 即刻探索最新资讯</span>${arrow()}</button></section>`}
  </div>
 </div>`;
 A.myefDecorate=()=>{
@@ -106,7 +91,7 @@ A.myefDecorate=()=>{
  const nav=A.$('#app-nav'),bagCount=A.validBag().length;
  const items=[
   ['U01','首页',currentAsset('imgImage')],
-  ['U02','分类','<img src="assets/home344/344-8667-imgGroup.svg" alt="">'],
+  ['U02','分类',currentAsset('imgImage1')],
   ['U22','活动',`<span class="m1725-community-icon">${currentAsset('imgVuoriCircleV1LogoDark3')}</span>`],
   ['U09','购物袋',currentAsset('imgGroup')],
   ['U30','我的',currentAsset('imgImage2')]
@@ -135,7 +120,7 @@ const profile=A.views.U33;
 A.views.U33=()=>{
  const html=profile();
  if(!S.member)return html;
- const addressLabel=`<span class="m1725-icon-label"><span class="m1725-service-icon">${currentAsset('address-management')}</span>地址管理</span>`;
+ const addressLabel=`<span class="m1725-icon-label"><span class="m1725-service-icon">${currentAsset('imgGroup1')}</span>地址管理</span>`;
  return html.replace(/<\/div>$/,`<section class="ux-section m1725-account-links">${A.row(addressLabel,'member-go',{route:'U11'})}</section></div>`);
 };
 })();

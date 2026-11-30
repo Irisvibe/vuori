@@ -1,0 +1,121 @@
+/* PDP3101:13635 and SKU3101:14326 / 3104:21229. */
+.pdp-style-meta{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:8px 0;gap:8px}
+.pdp-style-code{display:flex;align-items:center;gap:4px;font-size:10px;line-height:14px;color:#5a5a5a;cursor:pointer}
+.pdp-style-code>span{width:16px;height:16px;display:grid;place-items:center}
+.pdp-style-code img{width:auto;height:auto;max-width:none}
+.pdp-meta-actions{display:flex;align-items:center;justify-content:space-between;width:60px;flex:none}
+.pdp-meta-actions>button{display:grid;place-items:center;width:24px;height:24px;cursor:pointer}
+.pdp-meta-actions>i{width:1px;height:10px;background:#ededed}
+.pdp-meta-actions [aria-pressed=true]{background:#ededed;border-radius:2px}
+.pdp-meta-actions img{width:auto;height:auto;max-width:none}
+.pdp-page h1{max-width:100%}
+.pdp-summary .pdp-options{position:relative;margin-top:0}
+.pdp-options .vui-qb-color-label{padding-top:8px;height:26px;line-height:18px}
+.pdp-summary-guide{position:absolute;right:0;top:10px;font-size:10px!important;line-height:14px;color:#5a5a5a!important;text-decoration:underline}
+.pdp-options .vui-qb-swatches,[data-pdp-sku] .vui-qb-swatches{--qb-swatch-size:36px;--qb-swatch-center:24px;gap:8px;margin:0;padding-top:8px;min-height:44px}
+:is(.pdp-options,[data-pdp-sku]) .vui-qb-swatches button i{overflow:hidden;border:1px solid #727272}
+:is(.pdp-options,[data-pdp-sku]) .vui-qb-swatches button i img{width:100%;height:100%;object-fit:cover;display:block}
+:is(.pdp-options,[data-pdp-sku]) .vui-qb-swatches [aria-pressed=true]::before{content:'';border:1px solid #333;border-radius:50%;background:none}
+.pdp-share-mark{mask-image:url('../ec-home-375/assets/pdp3101/3101-13745-imgUnion.svg')}
+.pdp-bottom .pdp-service{width:30px;flex-basis:30px;padding:8px 4px}
+.pdp-service-icon{width:22px;height:22px;position:relative;display:block}
+.pdp-service-icon>img{position:absolute;top:3.443px;left:1.5px;width:auto;height:auto;max-width:none}
+.pdp-bag-mark{position:relative}
+.pdp-bag-mark>img{position:absolute;top:2px;left:5px;width:auto;height:auto;max-width:none}
+.pdp-bottom .pdp-bag i{top:21.51px;left:20.5px;min-width:11px}
+.pdp-bottom .pdp-button{flex:1;min-width:0;border-radius:2px}
+.pdp-card-swatches{gap:4px;padding-top:10px}
+.pdp-card-swatches button{width:22px;height:22px;flex-basis:22px}
+.pdp-card-swatches i{width:22px;height:22px}
+.pdp-card-swatches [aria-pressed=true] i{width:15px;height:15px}
+.pdp-card-add{left:102px;top:139px;background:#ffffff80}
+.pdp-card-name{height:auto;width:150px;min-height:34px;white-space:normal;text-align:left;font-weight:400}
+.pdp-card-name>span{display:block;font-size:12px;line-height:16px}
+.pdp-rail{margin-top:16px}
+[data-pdp-sku].vui-quick-buy{padding:20px 16px 0;min-height:383px;background:#f8f8f8}
+[data-pdp-sku] .vui-qb-product{padding-right:25px;min-height:90px}
+[data-pdp-sku] .vui-qb-summary{width:150px;gap:0;padding-top:8px}
+[data-pdp-sku] .vui-qb-summary h4{font-size:12px;line-height:16px;font-weight:400}
+[data-pdp-sku] .vui-qb-summary h4>span{display:block}
+[data-pdp-sku] .vui-qb-summary h4>span+span{margin-top:2px}
+[data-pdp-sku] .vui-qb-price{padding-top:8px;color:#868686}
+[data-pdp-sku] .vui-qb-price .vui-price-current{color:#868686}
+[data-pdp-sku] .vui-qb-color-label{padding-top:16px;line-height:16px}
+[data-pdp-sku] .vui-qb-swatches{padding-top:12px;min-height:48px}
+[data-pdp-sku] .vui-qb-size-heading{padding-top:16px;min-height:32px;font-size:12px;line-height:18px}
+[data-pdp-sku] .vui-qb-size-heading p>span{font-weight:300}
+[data-pdp-sku] .vui-qb-guide{font-size:10px;line-height:14px;color:#5a5a5a}
+[data-pdp-sku] .vui-qb-sizes{gap:8px;padding-top:12px;padding-bottom:20px}
+[data-pdp-sku] .vui-qb-sizes button{width:62px;height:40px;min-width:44px;border-radius:2px;font-size:12px}
+[data-pdp-sku] .vui-qb-sizes .is-soldout{position:relative;color:#868686}
+[data-pdp-sku] .vui-qb-sizes .is-soldout::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#c6c6c6;transform:rotate(-32deg);pointer-events:none}
+[data-pdp-sku] .pdp-bottom{position:sticky;bottom:0;margin:0 -16px;width:calc(100% + 32px);min-height:89px;display:flex;align-items:center;padding:12px 16px 32px}
+[data-pdp-sku] .pdp-bottom button{font-weight:500}
+[data-pdp-sku] .vui-qb-close{top:0;right:0;background:transparent}
+[data-pdp-sku] .pdp-button:disabled{opacity:.35;cursor:default}
+.pdp-arrival{font-size:12px;line-height:20px;display:flex;flex-direction:column;gap:16px}
+.pdp-arrival-product{display:flex;gap:14px;align-items:flex-start}
+.pdp-arrival-product>img{width:72px;height:90px;object-fit:cover}
+.pdp-arrival-product h3{font-size:12px;line-height:16px;font-weight:500}
+.pdp-arrival-product p{margin-top:8px;font-size:10px;line-height:14px;color:#868686}
+.pdp-arrival [role=status]{font-size:12px;line-height:20px}
+.pdp-arrival .pdp-button{height:44px;font-size:12px;line-height:16px;border-radius:2px}
+.pdp-bottom .pdp-service>.pdp-service-icon{position:relative;width:22px;height:22px;overflow:visible;clip-path:none}
+[data-pdp-sku] .pdp-bottom .pdp-button:not(.outline){color:#f8f8f8}
+[data-pdp-sku].vui-quick-buy .vui-qb-summary h4{font-size:12px;line-height:16px;font-weight:400}
+[data-pdp-sku].vui-quick-buy .vui-qb-image{position:static;width:72px;height:90px;max-width:72px;flex:0 0 72px;margin:0}
+:is(.pdp-options,[data-pdp-sku]) .vui-qb-swatches i{position:relative}
+:is([data-product=pdp3101-demo],[data-pdp-sku]) [data-pid=pdp3101-demo][data-color="2"] i::after{content:'';position:absolute;inset:0;background:#978181}
+.pdp-card-swatches i{overflow:hidden;position:relative}
+.pdp-card-swatches i>img{width:100%;height:100%;object-fit:cover}
+.pdp-card-swatches button:last-child:has(.pdp-card-swatch-slash) i::after{content:'';position:absolute;inset:0;background:#9e8186}
+.pdp-card-swatch-slash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:none;pointer-events:none}
+.pdp-page .pdp-recommend .pdp-rail{margin-inline:0;width:100%;padding-inline:0}
+.pdp-page .pdp-card-image>img{display:block;width:150px;height:187px;object-fit:cover}
+/* Distinguish reminder-enabled zero-stock sizes from sold-out, unsupported sizes. */
+[data-pdp-sku] .vui-qb-sizes button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+[data-pdp-sku] .vui-size-arrival-bell{width:12px;height:12px;object-fit:contain;filter:brightness(0);flex:none}
+[data-pdp-sku] .vui-qb-sizes .is-soldout[aria-pressed=true]{border:0!important;box-shadow:none;outline:0}
+[data-pdp-sku] .vui-qb-sizes .has-arrival[aria-pressed=true] .vui-size-arrival-bell{filter:none}
+[data-pdp-sku] .vui-qb-sizes .is-soldout[aria-pressed=true]:focus-visible{outline:1px solid #f8f8f8;outline-offset:-3px}
+.pdp-meta-actions>[aria-pressed=true]{background:none}
+/* The direct SVG remains visible in file:// previews, where CSS masks may fail. */
+.pdp-share .pdp-share-mark{mask:none;-webkit-mask:none;display:grid;place-items:center}
+.pdp-share .pdp-share-mark>img{position:static;width:auto;height:auto;max-width:none}
+
+/* Product media progress · user reference, 2026-11-23. */
+.pdp-page .pdp-media-progress{left:0;right:0;bottom:0;gap:0}
+.pdp-page .pdp-media-progress button::after{bottom:0;height:4px;background:rgb(255 255 255 / 50%);border-radius:0}
+.pdp-page .pdp-media-progress button[aria-pressed=true]::after{background:#333;border-radius:0}
+
+/* Main image frame · Figma 3101:13740; catalog imagery stays dynamic. */
+.pdp-page .pdp-media{aspect-ratio:375/468.75;background:#d9d9d9}
+.pdp-page .pdp-media-open{display:block;width:100%;height:100%;padding:0;border:0;border-radius:0}
+.pdp-page .pdp-media-open>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+
+/* State corrections: keep size labels clear and favorite geometry stable. */
+[data-pdp-sku] .vui-qb-sizes button.is-soldout{ text-decoration:none }
+[data-pdp-sku] .vui-qb-sizes button.is-soldout::after{display:none}
+.pdp-meta-actions>button[data-ux="pdp-favorite"]>img{width:18px;height:18px;object-fit:contain;transform:none}
+
+/* Dialog color swatches: 26px scene, 18px selected center. */
+#ux-sheet .vui-quick-buy .vui-qb-swatches{--qb-swatch-size:26px;--qb-swatch-center:18px}
+/* Figma 3155:25731 · Shop the Look anchor on product media. */
+.pdp-page .pdp-shop-look{position:absolute;right:12px;bottom:12px;z-index:2;border:0;border-radius:396px;padding:8px 16px;background:rgb(255 255 255 / 60%);color:#000000de;font-size:12px;line-height:16px;font-weight:400;cursor:pointer}
+#pdp-recommended-look{outline:none;scroll-margin-top:16px}
+
+/* Latest full PDP 3101:13635 · source spacing and typography. */
+.pdp-page .pdp-summary{padding:24px 16px}
+.pdp-page .pdp-title-row h1{margin:0;font-size:16px;line-height:22px;font-weight:500}
+.pdp-page .pdp-price-row{margin-top:8px}
+.pdp-page .pdp-price,.pdp-page .pdp-price .vui-price-current{font-size:12px;line-height:16px;font-weight:400;color:#333}
+.pdp-page .pdp-options .vui-qb-swatches{padding-top:12px;min-height:48px}
+.pdp-page .pdp-accordion summary{min-height:58px;font-size:12px;line-height:16px}
+
+.pdp-page .pdp-price-row{margin-top:0;padding-top:8px}
+.pdp-page .pdp-options .vui-qb-color-label{height:26px;min-height:26px}
+
+/* Accordion icon motion: keep the original plus/minus assets and resting states. */
+.pdp-page .pdp-accordion-mark{transform:rotate(0deg);transform-origin:center;transition:transform 240ms cubic-bezier(.22,1,.36,1)}
+.pdp-page .pdp-accordion[open] .pdp-accordion-mark{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.pdp-page .pdp-accordion-mark{transition:none}}

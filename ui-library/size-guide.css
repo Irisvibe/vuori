@@ -1,0 +1,36 @@
+/* Figma size guide 3170:25859 / 3171:25949. */
+#ux-sheet:has(.size-guide3170){border:0;border-bottom:1px solid #ededed;border-radius:2px 2px 0 0;background:white;max-height:90dvh;overflow-y:auto}
+#ux-sheet:has(.size-guide3170)>.ux-sheet-head{display:none}
+#ux-sheet:has(.size-guide3170)>.ux-sheet-content{padding:0}
+.size-guide3170{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 32px 64px;color:#333;background:white;font-family:var(--vui-semantic-font-family);font-synthesis:none}
+.size-guide-grabber{display:flex;align-items:center;justify-content:center;padding:8px 0;height:19px;min-height:19px;width:100%;flex:none;border:0;background:transparent;cursor:pointer}
+.size-guide-grabber i{display:block;width:56px;height:3px;border-radius:2.5px;background:rgb(60 60 67 / 10%)}
+.size-guide-heading{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}
+.size-guide-heading h2{display:flex;align-items:baseline;gap:4px;margin:0;font-size:12px;line-height:18px;font-weight:500;white-space:nowrap}
+.size-guide-heading h2 small{font-size:10px;line-height:15px;font-weight:400;color:#c6c6c6}
+.size-guide-tabs{display:flex;align-items:center;gap:25px;flex:none}
+.size-guide-tabs button{border:0;border-bottom:.75px solid transparent;padding:4px 0;background:transparent;color:#868686;font-size:12px;line-height:16px;font-weight:400;cursor:pointer}
+.size-guide-tabs button[aria-pressed=true]{border-bottom-color:#333;color:#333;font-weight:500}
+.size-guide-chart{display:block;max-width:calc(100% + 20px);height:auto;flex:none;object-fit:contain}
+.size-guide-note{font-size:10px;line-height:15px;font-weight:400;color:#868686;text-align:center;margin:0;flex:none;width:max-content;max-width:calc(100% + 20px)}
+.size-guide3170 button:focus-visible{outline:1px solid #333;outline-offset:3px}
+/* Override the shared sheet's generic paragraph typography in this component. */
+#ux-sheet .size-guide-note{font-size:10px;line-height:15px;font-weight:400;color:#868686;margin:0}
+#ux-sheet .size-guide-heading h2{font-size:12px;line-height:18px;font-weight:500;margin:0}
+
+/* Product-specific size guide with fitting report · Figma 3239:37172. */
+#ux-sheet:has(.size-guide3239){border:0;border-bottom:1px solid #ededed;border-radius:24px 24px 0 0;background:white;max-height:90dvh;overflow-y:auto}
+#ux-sheet:has(.size-guide3239)>.ux-sheet-head{display:none}
+#ux-sheet:has(.size-guide3239)>.ux-sheet-content{padding:0}
+.size-guide3239{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 16px 32px;background:#fff;color:#333;font-family:var(--vui-semantic-font-family);font-synthesis:none}
+#ux-sheet .size-guide3239 h2{display:flex;align-items:baseline;gap:4px;margin:0;width:100%;font-size:12px;line-height:18px;font-weight:500}
+.size-guide3239 h2 small{font-size:10px;line-height:14px;color:#c6c6c6;font-weight:400}
+.size-report-crop{position:relative;overflow:hidden;flex:none}
+.size-report-crop>img{display:block;position:absolute;max-width:none}
+.size-report-table{width:calc(100% + 3.081px);aspect-ratio:346.081/144.173}
+.size-report-table>img{width:108.32%;height:1107.14%;left:-3.45%;top:-544.47%}
+.size-report-fit{width:calc(100% + 1.52px);aspect-ratio:344.52/244.38}
+.size-report-fit>img{width:108.82%;height:653.17%;left:-3.68%;top:-157.71%}
+.size-report-tips{width:calc(100% + 3.081px);aspect-ratio:346.081/71.197}
+.size-report-tips>img{width:108.32%;height:2241.96%;left:-2.18%;top:-882.55%}
+.size-guide3239 button:focus-visible{outline:1px solid #333;outline-offset:-2px}

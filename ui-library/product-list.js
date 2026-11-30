@@ -5,10 +5,10 @@
   const image = (src, alt = '', loading = 'lazy') =>
     `<img src="${esc(src)}" alt="${esc(alt)}" loading="${loading}">`;
 
-  function toolbar({ sorts, assetBase = '', filterAttrs = '' }) {
+  function toolbar({ sorts, assetBase = '', filterAttrs = '', filterIcon = 'plp2065/filter.svg' }) {
     return `<div class="plp-sortbar" aria-label="排序和筛选">
       ${sorts.map(({ label, pressed, attrs, ariaLabel, icon }) => `<button ${attrs} aria-pressed="${!!pressed}"${ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : ''}>${esc(label)}${icon ? image(assetBase + icon, '', 'eager') : ''}</button>`).join('')}
-      <button ${filterAttrs} class="plp-open-filter">筛选${image(assetBase + 'plp2065/filter.svg', '', 'eager')}</button>
+      <button ${filterAttrs} class="plp-open-filter">筛选${image(assetBase + filterIcon, '', 'eager')}</button>
     </div>`;
   }
 
@@ -38,12 +38,17 @@
         ${label ? `<span class="plp-card-label">${esc(label)}</span>` : ''}
         ${quickAdd ? `<button class="plp-card-add" type="button" ${quickAdd.attrs} aria-label="快速加购 ${esc(name)}" ${quickAdd.disabled ? 'disabled' : ''}>${image(quickAdd.icon, '', 'eager')}</button>` : ''}
       </div>
-      ${swatches}
-      <button class="plp-product-name" ${open}>${fabric ? `<span>${esc(fabric)}</span>` : ''}${esc(name)}</button>
+      <div class="plp-product-info">${swatches}
+      <button class="plp-product-name" ${open}>${fabric ? `<span>${esc(fabric)}</span>` : ''}<span>${esc(name)}</span></button>
       ${tone ? `<p class="plp-product-tone">${esc(tone)}</p>` : ''}
       <p class="plp-product-price">${window.VuoriProductPrice.render(price,previousPrice)}</p>
-      ${exclusive ? '<p class="plp-product-exclusive">线上专享</p>' : ''}
+      ${exclusive ? '<p class="plp-product-exclusive">线上专享</p>' : ''}</div>
     </article>`;
+  }
+
+
+  function swatches({colors,selected=0,textures=[],unavailable=[],attrs,assetBase='assets/'}) {
+    return `<div class="ux-swatches" role="group" aria-label="选择商品颜色">${colors.map(([label,tone],index)=>`<button type="button" class="ux-swatch ${index===selected?'selected':''}" style="--tone:${esc(tone)}" ${attrs(index)} aria-label="${esc(label)}${unavailable.includes(index)?'，暂时缺货':''}" aria-pressed="${index===selected}" ${unavailable.includes(index)?'disabled':''}><i>${textures?.[index]?image(assetBase+textures[index]):''}</i>${unavailable.includes(index)?image(assetBase+'plp2894/imgVector1.svg','','eager'):''}</button>`).join('')}</div>`;
   }
 
   function filterGroup({ key, label, options, open = false }) {
@@ -71,5 +76,5 @@
     </div>`;
   }
 
-  window.VuoriProductList = { toolbar, tabs, categoryRail, editorial, card, filterContent };
+  window.VuoriProductList = { toolbar, tabs, categoryRail, editorial, card, swatches, filterContent };
 })();

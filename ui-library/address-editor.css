@@ -1,0 +1,107 @@
+/* Figma 2894:20537; editor-only variant. */
+.address-editor{background:var(--vui-primitive-color-snow);font-family:var(--vui-semantic-font-family);font-synthesis:none}
+.address-editor .address-page-heading{height:70px;min-height:70px;padding:0 16px;border:0;align-items:center}
+.address-editor .address-page-heading h1{font-size:16px;line-height:22px;font-weight:500}
+.address-editor .address-page-heading button{font-size:12px;line-height:18px;font-weight:400;color:var(--vui-semantic-color-text-muted)}
+.address-paste{margin:0 16px;padding:8px 15px;width:calc(100% - 32px);height:102px;background:white;border-radius:2px;display:flex;flex-direction:column}
+.address-paste textarea{width:100%;flex:1;resize:none;border:0;background:transparent;padding:5px 0;font:inherit;font-size:12px;line-height:16px;color:#333;min-height:0}
+.address-paste textarea::placeholder{color:#868686}
+.address-paste button{align-self:flex-end;font-size:10px;line-height:14px;text-decoration:underline;padding-bottom:5px;cursor:pointer}
+.address-editor .address-form{display:flex;flex-direction:column;gap:15px;padding:16px 16px 0;min-height:calc(100dvh - 261px)}
+.address-editor .address-required{font-size:12px;line-height:20px;color:#333;margin:0}
+.address-editor .address-form input[type=hidden]{display:none}
+.address-editor .address-form :is(input:not([type=checkbox]):not([type=hidden]),select,textarea){height:52px;min-height:52px;padding:12px;border:0;border-radius:2px;background:white;font-size:12px;line-height:16px;font-weight:400}
+.address-editor .address-region-field{height:52px;flex:none}
+.address-editor .address-region-field>img{position:absolute;right:12px;top:18px;transform:rotate(90deg);pointer-events:none;max-width:none;width:auto;height:auto}
+.address-editor .address-default{height:30px;min-height:30px;font-size:12px;line-height:20px;gap:10px;align-items:center}
+.address-editor .address-default .ux-check{position:relative;width:20px;height:20px;border:0;background:transparent;flex:none}
+.address-editor .address-default .ux-check::before{content:'';position:absolute;left:4px;top:4.53px;width:12px;height:12px;border:1px solid #3338;border-radius:2px}
+.address-editor .address-default .ux-check:checked::before{background:#333;border-color:#333}
+.address-editor .address-default .ux-check:checked::after{position:absolute;left:6px;top:4px;font-size:9px;color:white}
+.address-editor-footer{position:sticky;bottom:0;margin: auto -16px 0;display:flex;justify-content:space-between;gap:10px;padding:16px 16px max(36px,env(safe-area-inset-bottom));min-height:97px;background:var(--vui-primitive-color-snow);border-top:1px solid #eee;z-index:2}
+.address-editor-footer .ux-btn{flex:1;min-width:0;height:44px;min-height:44px;font-size:12px;line-height:16px;font-weight:500;border-radius:2px;margin:0}
+.address-editor-mode #app-header{display:flex;justify-content:space-between;padding:0 16px;height:47px;min-height:47px}
+.address-editor-mode #app-header>img{width:auto;height:auto;max-width:none}
+.address-editor-nav{width:68.398px;height:30.297px;border:1px solid #e7e7e4;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:6px}
+.address-editor-nav button{display:grid;place-items:center;width:18px;height:28px;cursor:pointer}
+.address-editor-nav img,.address-editor-menu img{width:auto;height:auto;max-width:none}
+.address-editor-nav i{width:1px;height:12px;background:#e9e9e5}
+.address-editor-menu{width:82px;height:30px;border:1px solid #33333330;border-radius:20px;display:flex;align-items:center;justify-content:space-evenly}
+.address-editor-menu i{height:17px;width:1px;background:#3333}
+.address-editor-mode .address-editor{background:var(--vui-primitive-color-snow)}
+.address-editor-footer .address-primary{padding:0;height:44px;min-height:44px;color:var(--vui-primitive-color-snow);background:var(--vui-semantic-color-text)}
+.address-editor-footer .address-primary:disabled{background:var(--vui-semantic-color-text);color:var(--vui-primitive-color-snow);opacity:.35}
+/* Latest source 3098:13630: preserve original status-icon masks and vector sizes. */
+.address-source-status .address-status-icon{display:block;position:relative;overflow:hidden;height:11.984px;width:16.594px}
+.address-source-status .status-1{width:14.758px;height:11.992px}
+.address-source-status .status-2{width:25.82px}
+.address-status-icon .status-mask{position:absolute;left:2.55%;right:30.79%;top:10.64%;bottom:12.47%;mask:url('../ec-home-375/assets/address2894/imgIcon.svg') -0.422px -1.275px / 16.594px 11.984px no-repeat}
+.address-source-status .status-mask img{position:absolute;left:-10.41%;top:0;width:auto;height:auto;max-width:none}
+.status-1 .status-mask{left:2.86%;right:9.64%;top:14.36%;bottom:20.15%;mask-image:url('../ec-home-375/assets/address2894/imgIcon2.svg');mask-position:-0.423px -1.722px;mask-size:14.758px 11.992px}
+.address-source-status .status-1 img{left:-4.09%;top:-10.57%}
+.status-2 .status-mask{left:1.64%;right:12.65%;top:10.62%;bottom:4.77%;mask-image:url('../ec-home-375/assets/address2894/imgIcon4.svg');mask-position:-0.422px -1.273px;mask-size:25.82px 11.984px}
+.address-source-status .status-2 img{left:-2.08%;top:-4.55%}
+/* Override the address-management shell's older white surface on U12 only. */
+.address-editor-mode #app-content>.address-editor{background:var(--vui-primitive-color-snow)}
+/* DESIGN.md Checkbox/small: 20px hit container, 12px visual box. */
+.address-editor .address-form .address-default .ux-check{width:20px;height:20px;appearance:none;background:transparent;border:0;border-radius:0;display:block;margin:0}
+.address-editor .address-form .address-default .ux-check::before{content:'';position:absolute;left:4px;top:4.53px;width:12px;height:12px;border:1px solid #3338;border-radius:2px;background:transparent}
+.address-editor .address-form .address-default .ux-check:checked::before{background:#333;border-color:#333}
+.address-editor .address-form .address-default .ux-check:checked::after{content:'';position:absolute;left:5.4px;top:7px;width:9.1667px;height:6.8333px;background:url('assets/checkout-confirmation/check.svg') center no-repeat}
+.address-editor .address-form .address-editor-footer>.ux-btn{flex:1 1 0;width:0;max-width:none;min-width:0;height:44px;min-height:44px;padding:0;line-height:16px;font-size:12px;font-weight:500;border-radius:2px;align-self:flex-start}
+
+/* Constrain the legacy brand on gated address pages as well as signed-in views. */
+.address-management-mode #app-header>.address-nav-brand{width:82px;height:auto;max-width:82px;justify-self:center;flex:none}
+/* Figma 2894:20470: empty address management. */
+.address-empty-mode .page,.address-empty-mode .page>.system,.address-empty-mode .page>#app-header,.address-empty-mode #app-content>.address-empty-design,.address-empty-mode .page>.home-indicator{background:var(--vui-primitive-color-snow)}
+.address-empty-mode .system{height:42px;min-height:42px;padding:14px 23px 0;font-size:12px;line-height:18px;font-weight:500;align-items:flex-start}
+.address-empty-mode #app-header{display:flex;justify-content:space-between;align-items:center;height:47px;min-height:47px;padding:0 16px;border-bottom:1px solid #ededed}
+.address-empty-nav{display:flex;gap:6px;align-items:center;justify-content:center;width:68.391px;height:30.297px;border:1px solid #e7e7e4;border-radius:20px}
+.address-empty-nav button{width:22px;height:28.297px;display:grid;place-items:center;cursor:pointer}
+.address-empty-nav i{width:1px;height:12px;background:#e9e9e5}
+.address-empty-menu{display:flex;align-items:center;justify-content:center;gap:8px;width:82px;height:30px;border:1px solid #33333330;border-radius:20px}
+.address-empty-menu>span{width:22px;height:20px;display:grid;place-items:center}
+.address-empty-menu i{width:1px;height:17px;background:#3333}
+.address-empty-mode #app-header img{width:auto;height:auto;max-width:none;display:block}
+.address-empty-design{position:relative;min-height:100%;padding-bottom:114px;font-family:var(--vui-semantic-font-family);font-synthesis:none}
+.address-empty-design .address-page-heading{height:70px;min-height:70px;border:0;padding:0 16px}
+.address-empty-design .address-link{color:#868686;font-size:12px;line-height:18px;font-weight:400}
+.address-empty-content{display:flex;flex-direction:column;align-items:center;gap:16px;padding:134px 0 24px}
+.address-empty-content p{font-size:10px;line-height:14px;font-weight:400;color:#333;margin:0}
+.address-empty-symbol{width:48px;height:48px;position:relative;display:grid;place-items:center}
+.address-empty-symbol .address-empty-ring{position:absolute;left:-.5px;top:-.5px;width:auto;height:auto;max-width:none}
+.address-empty-symbol .address-empty-pin{width:auto;height:auto;max-width:none}
+.address-empty-footer{position:absolute;left:0;right:0;bottom:24px;display:flex;border-top:1px solid #ededed;padding:12px 16px 32px;background:var(--vui-primitive-color-snow)}
+.address-empty-footer .ux-btn{width:100%;height:44px;min-height:44px;border-radius:2px;font-size:12px;line-height:16px;font-weight:500;padding:0}
+.address-empty-mode .status-0 .status-mask{mask-image:url('../ec-home-375/assets/address-empty2894/imgIcon.svg')}
+.address-empty-mode .status-1 .status-mask{mask-image:url('../ec-home-375/assets/address-empty2894/imgIcon2.svg')}
+.address-empty-mode .status-2 .status-mask{mask-image:url('../ec-home-375/assets/address-empty2894/imgIcon4.svg')}
+
+/* Address list · Figma 2894:20692, data and actions remain shared. */
+.address-filled-mode .page,.address-filled-mode .page>.system,.address-filled-mode .page>#app-header,.address-filled-mode #app-content>.address-filled-design,.address-filled-mode .page>.home-indicator{background:var(--vui-primitive-color-snow)}
+.address-filled-mode .system{height:42px;min-height:42px;padding:14px 23px 0;font-size:12px;line-height:18px;font-weight:500;align-items:flex-start}
+.address-filled-mode #app-header{display:flex;justify-content:space-between;align-items:center;height:47px;min-height:47px;padding:0 16px;border:0}
+.address-filled-mode #app-header img{display:block;width:auto;height:auto;max-width:none}
+.address-filled-mode .address-empty-nav{width:68.398px}
+.address-filled-mode .address-empty-nav button{width:18px}
+.address-filled-mode .address-empty-menu{gap:0;justify-content:space-evenly}
+.address-filled-design{position:relative;min-height:100%;padding-bottom:100px;font-family:var(--vui-semantic-font-family);font-synthesis:none}
+.address-filled-design .address-page-heading{height:70px;min-height:70px;border:0}
+.address-filled-design .address-page-body{padding:0 16px 16px;display:grid;gap:16px}
+.address-filled-design .address-entry{background:white;border:0;border-radius:2px;padding:8px 15px;margin:0}
+.address-filled-design .address-entry+.address-entry .address-entry-details{padding-top:0}
+.address-filled-design .address-entry-details{gap:5px;font-size:12px;line-height:18px;padding:0;text-align:left}
+.address-filled-design .address-recipient{min-height:21px;align-items:center;gap:12px;font-size:12px;line-height:16px;font-weight:500}
+.address-filled-design .address-recipient small{font-size:12px;line-height:16px;font-weight:400;color:#5a5a5a}
+.address-filled-design .address-entry-details>span:not(.address-recipient):not(.address-entry-selection){min-height:18px;line-height:16px;padding-right:0}
+.address-filled-design .address-entry-selection{position:static;transform:none;width:16px;height:16px;border-color:#c6c6c6;border-radius:8px;display:block;margin:0}
+.address-filled-design .address-entry[data-selected=true] .address-entry-selection{position:absolute;right:0;top:25.5px;transform:none;background:radial-gradient(circle,#333 2.8px,transparent 3.6px);border-color:#333}
+.address-filled-design .address-entry[data-selected=true] .address-entry-details>span:nth-child(2){padding-right:24px}
+.address-filled-design .address-entry-actions{margin:0;gap:16px}
+.address-filled-design .address-entry-actions button{height:44px;min-height:44px;min-width:36px;font-size:10px;line-height:14px;font-weight:400}
+.address-filled-footer{position:absolute;bottom:0;left:0;right:0;display:flex;gap:10px;justify-content:space-between;padding:11px 16px 32px;background:white;border-top:1px solid #eee}
+.address-filled-footer .ux-btn{flex:1 1 0;min-width:0;height:44px;min-height:44px;font-size:12px;line-height:16px;font-weight:500;border-radius:2px;padding:0}
+.address-filled-footer .outline{border:1px solid #c6c6c6;background:transparent}
+.address-filled-mode .status-0 .status-mask{mask-image:url('../ec-home-375/assets/address-filled2894/imgIcon.svg')}
+.address-filled-mode .status-1 .status-mask{mask-image:url('../ec-home-375/assets/address-filled2894/imgIcon2.svg')}
+.address-filled-mode .status-2 .status-mask{mask-image:url('../ec-home-375/assets/address-filled2894/imgIcon4.svg')}

@@ -69,28 +69,35 @@
 }
 
 .demo-auth-login-page{background:var(--vui-semantic-color-surface)}
-.demo-auth-login-page .demo-auth-status-icons img:last-child{margin:0}
-.demo-auth-login-nav{display:flex;align-items:center;gap:4px}
-.demo-auth-login-nav button{display:grid;place-items:center;width:32px;min-height:44px;cursor:pointer}
-.demo-auth-login-page .demo-auth-capsule{background:#fff9;border-color:#97979733}
-.demo-auth-login-page .demo-auth-capsule i{background:#0003}
+.demo-auth-login-page .demo-auth-hero{height:286px}
+.demo-auth-login-page .demo-auth-hero>i{
+ inset:89px 0 0;
+ background:linear-gradient(transparent,rgb(248 248 248 / 75%) 53.9%,var(--vui-semantic-color-surface) 92.7%);
+}
+.demo-auth-login-page .system{padding:0 var(--vui-semantic-space-gutter) 0 30px;align-items:center}
+.demo-auth-login-page .demo-auth-status-icons{gap:5px}
+.demo-auth-login-page .demo-auth-status-icons i{border-color:#3336;background:var(--vui-semantic-color-text);background-clip:content-box}
+.demo-auth-login-nav{display:flex;align-items:center;justify-content:center;gap:4px;width:68px;height:30px;border:1px solid #fff4;border-radius:20px;background:rgb(0 0 0 / 15%)}
+.demo-auth-login-nav button{display:grid;place-items:center;width:23px;height:44px;cursor:pointer}
+.demo-auth-login-nav i{width:1px;height:12px;background:#e9e9e540}
+.demo-auth-login-page .demo-auth-capsule{background:rgb(0 0 0 / 15%);border-color:#fff4}
 .demo-auth-login{
- display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:100%;
- padding-block:61px clamp(28px,7dvh,64px);
+ display:grid;place-items:center;min-height:100%;
+ padding:clamp(40px,calc(100dvh - 686px),126px) var(--vui-semantic-space-gutter) 0;
 }
-.demo-auth-login-brand{display:grid;place-items:center}
+.demo-auth-login-content{display:grid;gap:clamp(32px,calc(100dvh - 732px),80px);width:min(100%,317px)}
+.demo-auth-login-brand{display:grid;justify-items:center;gap:clamp(32px,calc(100dvh - 744px),68px)}
+.demo-auth-login-brand h1{margin:0;font-size:18px;line-height:27px;font-weight:500;text-align:center}
 .demo-auth-login-brand img{display:block}
-.demo-auth-login-card{
- display:grid;gap:16px;padding-block:24px;box-shadow:0 4px 20px rgb(0 0 0 / 4%);
+.demo-auth-login-actions{display:grid;gap:32px}
+.demo-auth-login-actions .demo-auth-agreements{width:min(100%,301px);margin-inline:auto}
+.demo-auth-login-actions .demo-auth-agreement{gap:8px;color:var(--vui-semantic-color-text-secondary);font-size:10px;line-height:15px}
+.demo-auth-login-actions .demo-auth-agreement input{
+ width:12px;height:12px;margin:6px 3px 0;border-color:#3338;border-radius:var(--vui-primitive-radius-subtle);
 }
-.demo-auth-login-card h1{margin:0;font-size:20px;line-height:28px;font-weight:500}
-.demo-auth-login-hint{font-size:12px;line-height:18px;color:var(--vui-semantic-color-text-secondary)}
-.demo-auth-login-card .demo-auth-agreements{padding-block:16px;border-top:1px solid var(--vui-semantic-color-divider)}
-.demo-auth-login-card [data-auth-error]:empty{display:none}
-.demo-auth-login-card .ux-btn{width:100%;min-height:46px;border-radius:50px}
-@media(max-height:650px){
- .demo-auth-login{padding-block:44px 24px}
-}
+.demo-auth-login-actions .demo-auth-agreement input:checked{border-color:var(--vui-semantic-color-text);background:var(--vui-semantic-color-text);color:var(--vui-semantic-color-surface)}
+.demo-auth-login-actions [data-auth-error]{margin-block:-20px}
+.demo-auth-login-actions [data-auth-error]:empty{display:none}
 #ux-sheet:has(.demo-auth-phone)::backdrop{background:rgb(32 32 29 / 50%)}
 .demo-auth-phone{min-height:429px;background:#f7f7f7;padding:30px 23px 60px;position:relative}
 .demo-auth-merchant{gap:6px;margin:0 0 16px;font-size:14px;line-height:16px}
@@ -119,3 +126,26 @@
 }
 .demo-auth-join.demo-auth-login-page .home-indicator{display:flex!important;height:20px;background:var(--vui-semantic-color-surface)}
 .demo-auth-login-page .home-indicator::after{width:134px;height:5px}
+
+/* Figma 2894:18589 — phone authorization entry, scoped away from profile. */
+.demo-auth-login-page .system{padding:0 23px;color:var(--vui-semantic-color-surface);font-size:12px;line-height:18px;font-weight:500}
+.demo-auth-login-page .demo-auth-status-icons{gap:6px}
+.demo-auth-login-page .demo-auth-status-icons img:last-child{margin:0}
+.demo-auth-login-page #app-header{padding-inline:20px}
+.demo-auth-login-page .demo-auth-login-nav{width:68.398px;height:30.297px;gap:6px;background:rgb(0 0 0 / 13%);border-color:rgb(255 255 255 / 33%);backdrop-filter:blur(10px)}
+.demo-auth-login-page .demo-auth-login-nav button{width:18px;flex:none}
+.demo-auth-login-page .demo-auth-login-nav i{background:#e9e9e5}
+.demo-auth-login-page .demo-auth-capsule{width:81.996px;height:30px;gap:0;border-width:.75px;border-color:rgb(255 255 255 / 33%);background:rgb(0 0 0 / 13%);justify-content:space-evenly}
+.demo-auth-login-page .demo-auth-capsule i{height:16.992px;width:.996px;background:rgb(255 255 255 / 40%)}
+.demo-auth-login{place-items:start center;padding: max(200px,calc(50dvh - 114px)) var(--vui-semantic-space-gutter) 40px}
+.demo-auth-login-content{gap:80px;width:min(100%,317px)}
+.demo-auth-login-brand{gap:24px}
+.demo-auth-login-brand h1{line-height:27px}
+.demo-auth-login-actions .demo-auth-agreement{color:var(--vui-semantic-color-text);font-size:10px;line-height:15px;font-weight:400;gap:8px}
+.demo-auth-login-actions .demo-auth-agreement input{width:12px;height:12px;margin:6.5px 3px 0;border:1px solid var(--vui-semantic-color-text);border-radius:2px;flex:none}
+.demo-auth-login-actions .ux-btn{height:44px;min-height:44px;border-radius:2px;font-size:12px;line-height:16px;font-weight:500;padding:0}
+@media(max-height:700px){.demo-auth-login{padding-top:170px}.demo-auth-login-content{gap:48px}}
+
+/* Consent checked state reuses the design-system vector. */
+.demo-auth-login-actions .demo-auth-agreement input:checked::after{content:'';display:block;width:9.1667px;height:6.8333px;background:url('../ui-library/assets/checkout-confirmation/check.svg') center no-repeat}
+.demo-auth-login-actions .demo-auth-agreement input:focus-visible{outline:1px solid var(--vui-semantic-color-text);outline-offset:3px}

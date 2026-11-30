@@ -72,7 +72,7 @@
 .h366-track img{-webkit-user-drag:none}
 .h366-background{position:absolute;inset:0;pointer-events:none}
 .h366-background>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.h366-pagination{display:flex;width:128px;height:40px;align-items:center;position:relative}
+.h366-pagination{display:flex;width:128px;height:40px;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
 .h366-pagination:before{content:'';position:absolute;left:0;right:0;top:19px;height:2px;background:#ffffff80}
 .h366-pagination button{position:relative;height:40px;width:64px;display:flex;align-items:center;background:transparent;justify-content:flex-start}
 .h366-pagination button:last-child{justify-content:flex-end}
@@ -94,7 +94,7 @@
 .h1843-training{display:flex;flex-direction:column;gap:8px;margin-top:48px}
 .h1843-training .h344-more{margin:0;font-weight:400}
 .h1843-home .cs-tabs{height:85px;margin:0 0 16px;overflow:hidden}
-.cs-swatch-rail{display:flex;gap:24px;align-items:flex-start;padding:26px 16px 0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.cs-swatch-rail{display:flex;gap:var(--vui-component-home-palette-gap,16px);align-items:flex-start;padding:26px 16px 0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .cs-tabs .cs-tone-choice,.cs-tabs .cs-tone-choice[aria-pressed=true]{flex:0 0 40px;width:40px;min-width:40px;display:grid;justify-items:center;gap:6px;background:transparent;color:var(--vui-semantic-color-text-muted,#868686);font-size:10px;line-height:14px;white-space:nowrap;transition:none}
 .cs-tone-dot{display:grid;place-items:center;width:40px;height:40px;background:var(--cs-tone);border:1px solid #868686;border-radius:50%}
 .cs-tone-dot img{display:none}
@@ -129,3 +129,18 @@
 .home753 .h1843-home .cs-section .h344-heading{margin-bottom:0}
 .h1843-home{padding-bottom:138px}
 .h1843-home .h344-fabric-photos button:nth-child(2){opacity:.8}
+
+/* KV copy: quiet staggered entrance, replayed on slide activation. */
+@keyframes vuori-kv-copy-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.h366-slide.is-current .h344-kv-copy>h1,.h366-slide.is-current .h344-kv-copy>h2,.h366-slide.is-current .h344-kv-copy>button{animation:vuori-kv-copy-enter 520ms cubic-bezier(.22,1,.36,1) both}
+.h366-slide.is-current .h344-kv-copy>h1{animation-delay:120ms}
+.h366-slide.is-current .h344-kv-copy>h2{animation-delay:220ms}
+.h366-slide.is-current .h344-kv-copy>button{animation-delay:340ms}
+@media(prefers-reduced-motion:reduce){.h366-slide.is-current .h344-kv-copy>*{animation:none!important;opacity:1;transform:none}}
+.h344-new-copy.is-copy-entering>*{animation:vuori-kv-copy-enter 520ms cubic-bezier(.22,1,.36,1) both}
+.h344-new-copy.is-copy-entering>*:nth-child(2){animation-delay:120ms}
+@media(prefers-reduced-motion:reduce){.h344-new-copy.is-copy-entering>*{animation:none!important;opacity:1;transform:none}}
+/* Horizontal KV dragging is handled for both touch and mouse; vertical page scroll remains native. */
+.h366-track{touch-action:pan-y pinch-zoom}
+.h344-fabric-motion{position:absolute;inset:0;display:block;width:100%;height:100%}
+.h344-fabric-motion>img{display:block;width:100%;height:100%;object-fit:cover}

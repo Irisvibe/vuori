@@ -17,30 +17,34 @@
  const remember=(key,value)=>{try{sessionStorage.setItem(key,value)}catch{}};
  const canAuthorize=()=>flow&&[loginRoute,profileRoute].includes(A.route.id);
 
- const asset=name=>`<img src="assets/login2392/${name}" alt="">`;
+ const asset=(name,folder="login2392")=>`<img src="assets/${folder}/${name}" alt="">`;
+ const loginAsset=name=>asset(name,"login2894");
  const button=(label,action,options='')=>`<button type="button" ${attr(action)} ${options}>${label}</button>`;
  const policy=(text,doc)=>`<a href="${A.routeURL('U42',doc==='privacy'?{doc}:{})}" class="demo-auth-policy" ${attr('auth-policy',{doc})}>《${text}》</a>`;
  const privacy=()=>policy('飞奥力（上海）商贸有限公司隐私政策','privacy');
  const terms=()=>policy('用户服务协议','service');
  const agreement=(id,text,checked=false)=>`<div class="demo-auth-agreement"><input type="checkbox" id="${id}" name="${id}" aria-labelledby="${id}-text" ${checked?'checked':''}><span id="${id}-text">${text}</span></div>`;
  const standardAgreement=checked=>agreement('auth-consent','我已阅读、理解并同意'+privacy()+'和'+terms()+'。',checked);
- const transferAgreement=checked=>agreement('auth-transfer','我理解并同意 Vuori 将根据 '+privacy()+' 将我的个人信息传输至境外。',checked);
+ const transferAgreement=checked=>agreement('auth-transfer','我理解并同意Vuori将根据 '+privacy()+' 将我的个人信息传输至境外。',checked);
 
  A.startDemoAuth=target=>{
   if(S.member){A.go(target);return;}
   flow={target,phone:'',codeIssued:false};
   A.go(loginRoute);
  };
- V[loginRoute]=()=>`<section class="demo-auth-login" data-node-id="2392:17120" aria-labelledby="demo-auth-login-heading">
-   <div class="demo-auth-login-brand">${asset('17120-imgVuoriWordmarkWhite2.svg')}</div>
-   <div class="demo-auth-profile-card demo-auth-login-card">
-    <h1 id="demo-auth-login-heading">注册 / 登录</h1>
-    ${S.member
-     ?button('返回我的','auth-my-return','class="ux-btn"')
-     :`${flow?.target==='U10'?'<p class="demo-auth-login-hint">登录后继续结算</p>':''}
-       <div class="demo-auth-agreements">${standardAgreement(hasConsent)}${transferAgreement(hasConsent)}</div>
-       <p class="ux-error" data-auth-error role="status"></p>
-       ${button('一键授权手机号','auth-request-phone','class="ux-btn"')}`}
+ V[loginRoute]=()=>`<section class="demo-auth-login" data-node-id="2894:18589" aria-labelledby="demo-auth-login-heading">
+   <div class="demo-auth-login-content">
+    <div class="demo-auth-login-brand">
+     ${loginAsset('wordmark.svg')}
+     <h1 id="demo-auth-login-heading">加入会员，探索更多</h1>
+    </div>
+    <div class="demo-auth-login-actions">
+     ${S.member
+      ?button('返回我的','auth-my-return','class="ux-btn"')
+      :`<div class="demo-auth-agreements">${standardAgreement(hasConsent)}${transferAgreement(hasConsent)}</div>
+        <p class="ux-error" data-auth-error role="status"></p>
+        ${button('一键授权手机号','auth-request-phone','class="ux-btn"')}`}
+    </div>
    </div>
   </section>`;
  H['auth-my-return']=()=>A.go('U30',{},true);
@@ -222,11 +226,14 @@
   if(system.querySelector('.demo-auth-status-icons'))system.innerHTML=originalSystem;
   render(...args);
   if(!active)return;
-  system.insertAdjacentHTML('beforebegin',`<div class="demo-auth-hero" aria-hidden="true">${asset('16848-img05OurStoryImpact1.png.webp?v=20261029-images-all')}<div>${asset('16848-hero.jpg.webp?v=20261029-images-all')}</div><i></i></div>`);
-  const capsule=(dots,circle)=>`<div class="demo-auth-capsule" aria-label="微信小程序菜单">${asset(dots)}<i></i>${asset(circle)}</div>`;
+  const hero=loggingIn
+   ?`<div>${loginAsset('hero.png.webp?v=20261130-pages')}</div><i></i>`
+   :`${asset('16848-img05OurStoryImpact1.png.webp?v=20261130-pages')}<div>${asset('16848-hero.jpg.webp?v=20261130-pages')}</div><i></i>`;
+  system.insertAdjacentHTML('beforebegin',`<div class="demo-auth-hero" aria-hidden="true">${hero}</div>`);
+  const capsule=(dots,circle,renderAsset=asset)=>`<div class="demo-auth-capsule" aria-label="微信小程序菜单">${renderAsset(dots)}<i></i>${renderAsset(circle)}</div>`;
   if(loggingIn){
-   system.innerHTML=`<span>9:41</span><span class="demo-auth-status-icons">${asset('17120-imgGroup.svg')}</span>`;
-   A.$('#app-header').innerHTML=`<div class="demo-auth-login-nav">${button(asset('17120-imgVector1170.svg'),'auth-cancel','aria-label="返回"')}${button(asset('17120-imgGroup1912056219.svg'),'auth-home','aria-label="首页"')}</div>${capsule('17120-imgFill43.svg','17120-imgGroup2.svg')}`;
+   system.innerHTML=`<span>9:41</span><span class="demo-auth-status-icons">${loginAsset('signal.svg')}${loginAsset('wifi.svg')}${loginAsset('battery.svg')}</span>`;
+   A.$('#app-header').innerHTML=`<div class="demo-auth-login-nav" role="group" aria-label="页面导航">${button(loginAsset('back.svg'),'auth-cancel','aria-label="返回"')}<i aria-hidden="true"></i>${button(loginAsset('home.svg'),'auth-home','aria-label="首页"')}</div>${capsule('capsule-dots.svg','capsule-circle.svg',loginAsset)}`;
    return;
   }
   system.innerHTML=`<span>9:41</span><span class="demo-auth-status-icons">${asset('16848-imgCellularConnection.svg')}${asset('16848-imgWifi.svg')}<i></i>${asset('16848-imgCap.svg')}</span>`;

@@ -1,0 +1,78 @@
+/* Presale semantic variants reuse EC colors, typography, controls and order surfaces. */
+.pre-product-banner{margin:16px 0;padding:12px;background:#f8f8f8;border-top:1px solid #ededed;border-bottom:1px solid #ededed;font-size:12px;line-height:18px}
+.pre-product-banner>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pre-product-banner strong{font-weight:500}
+.pre-product-banner p{margin:8px 0;color:#595959;font-size:10px;line-height:16px}
+.pre-pdp-bottom .pre-deposit-price{display:flex;flex-direction:column;justify-content:center;gap:2px;flex:none;padding:0 12px 0 0}
+.pre-deposit-price small{font-size:10px;line-height:14px}
+.pre-deposit-price strong{font-size:16px;line-height:22px;font-weight:500}
+.pre-pdp-bottom .pdp-button{flex:1;min-width:0}
+.pre-pdp-bottom .pdp-service>img{width:22px;height:22px}
+.pre-terms{font-size:12px;line-height:20px;color:#333}
+.pre-terms h3{font-size:16px;line-height:22px;font-weight:500;margin:0 0 16px}
+.pre-terms-list{padding-left:20px;margin:0 0 20px;max-height:40vh;overflow-y:auto}
+.pre-terms-list li+li{margin-top:12px}
+.pre-check{display:flex;align-items:flex-start;gap:10px;font-size:10px;line-height:16px;color:#333;cursor:pointer}
+.pre-check input{flex:none;margin-top:1px}
+.pre-check .ux-link{font:inherit;text-decoration:underline}
+.pre-check .ux-check{appearance:none;width:14px;height:14px;border:1px solid #c6c6c6;border-radius:2px;background:white;display:grid;place-content:center}
+.pre-check .ux-check:checked{background:#333;border-color:#333}
+.pre-check .ux-check:checked:after{content:'';width:7px;height:4px;border-left:1px solid #f8f8f8;border-bottom:1px solid #f8f8f8;transform:translateY(-1px) rotate(-45deg)}
+.pre-check .ux-check:focus-visible{outline:2px solid #333;outline-offset:3px}
+.pre-money-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;font-size:12px;line-height:18px}
+.pre-money-row strong{font-weight:500;white-space:nowrap}
+.pre-notice{padding:12px;background:#f8f8f8;border-left:2px solid #333;font-size:10px;line-height:16px;color:#333}
+.pre-notice>strong{font-weight:500;font-size:12px;line-height:18px}
+.pre-notice p{margin:4px 0 0}
+.pre-breakdown{padding:16px 0}
+.pre-stage{position:relative;display:flex;align-items:center;gap:12px;min-height:36px;font-size:12px;line-height:18px}
+.pre-stage>i{position:relative;flex:none;width:7px;height:7px;border:1px solid #868686;border-radius:50%;background:white;z-index:1}
+.pre-stage:not(:last-child):after{content:'';position:absolute;width:1px;left:3px;top:21px;bottom:-15px;background:#c6c6c6}
+.pre-stage.is-paid>i{background:#333;border-color:#333}
+.pre-stage>span{flex:1}.pre-stage small{font-size:10px;margin-left:8px;color:#595959}
+.pre-stage strong{font-weight:400;white-space:nowrap}
+.pre-checkout .checkout-address{width:100%;text-align:left;border:0;background:white;padding:16px;font:inherit}
+.pre-checkout .checkout-address p{margin:6px 0 0;line-height:18px}
+.pre-checkout .checkout-bottom{gap:12px}
+.pre-checkout .order22484-item{padding-top:12px}
+.pre-payment .payment-design-method{padding:0 16px}
+.pre-payment .checkout-method{width:100%;border:0;padding:16px 0}
+.pre-payment-caption{font-size:12px;line-height:18px;margin:0 0 12px;color:#595959}
+.pre-pay-amount{font-family:'Aktiv Grotesk','Noto Sans CJK SC';font-size:32px;line-height:40px;font-weight:400;margin:12px 0 16px}
+.pre-pay-sheet{text-align:center;padding:8px 0}
+.pre-pay-sheet .ux-stack{text-align:left}
+.pre-order-kind{font-size:10px;line-height:16px;color:#595959;margin:8px 0}
+.pre-card-note{font-size:10px;line-height:16px;padding:8px 0;color:#595959}
+.pre-order-card .vui-order-summary{gap:12px;flex-wrap:wrap}
+.pre-order-card .vui-order-summary>span{font-size:10px;line-height:16px}
+.pre-order-detail .pre-order-stages{padding:16px 0;border-top:1px solid #ededed}
+.pre-order-detail .pre-order-stages .pre-notice{margin:0}
+.pre-order-detail .order22484-bottom{flex-wrap:wrap}
+.pre-result .ux-result p{line-height:20px}
+.pre-result .pre-follow{margin:0 16px 20px;background:white;padding:20px 16px}
+.pre-follow h3{margin:0 0 8px;font-size:12px;line-height:18px;font-weight:500}
+.pre-follow p{font-size:12px;line-height:18px}
+@media(max-width:350px){.pre-pdp-bottom .pre-deposit-price{padding-right:4px}.pre-pdp-bottom .pdp-button{padding:0 12px}.pre-product-banner>div{gap:4px}}
+
+.pre-checkout .checkout-address>span{display:block;flex:1;min-width:0}
+.pre-checkout .checkout-address>span>strong{display:block}
+
+/* EC Dialog variant: centered 295px surface, wordmark, 24px inner gutter. */
+#ux-sheet:has(.pre-terms-dialog){max-height:calc(100dvh - 64px)}
+.pre-terms-dialog{width:100%;gap:16px;text-align:left}
+.pre-terms-dialog>img{width:247px;max-width:100%;height:auto}
+.pre-terms-dialog h3{align-self:center;margin:0;font-size:16px;line-height:22px}
+.pre-terms-dialog .pre-terms-list{width:100%;max-height:min(32dvh,260px);margin:0;overscroll-behavior:contain}
+.pre-terms-dialog .pre-check{width:100%}
+.pre-terms-dialog .ux-sheet-footer{width:100%;margin:0;gap:8px}
+.pre-terms-dialog .ux-sheet-footer button{min-width:0;min-height:44px;font-size:12px;font-weight:400}
+.pre-terms-dialog .ux-sheet-footer button:disabled{opacity:.35}
+
+.pre-checkout .pre-breakdown{margin-top:12px;padding:16px;background:#fff;border-radius:2px}
+.pre-result-actions .pre-result-links{display:flex;justify-content:center;align-items:center;gap:24px}
+.pre-result .pre-result-links .pre-text-link{flex:none;width:auto;min-width:0;min-height:32px;height:32px;padding:0;border:0;border-radius:0;background:transparent;color:#333;font-size:12px;line-height:16px;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+/* Phase notices use documented Pacific and danger accents; body text stays Charcoal. */
+.pre-order-detail .pre-notice[data-pre-phase="waiting"]{border-left-color:var(--vui-primitive-color-pacific,#95b8cc);background:color-mix(in srgb,var(--vui-primitive-color-pacific,#95b8cc) 18%,#fff)}
+.pre-order-detail .pre-notice:is([data-pre-phase="deposit"],[data-pre-phase="balance"],[data-pre-phase="closed"]){border-left-color:var(--vui-primitive-color-danger,#d02e2e);background:color-mix(in srgb,var(--vui-primitive-color-danger,#d02e2e) 6%,#fff)}
+.pre-result .pre-result-actions>.ux-btn{height:44px;min-height:44px;padding:0 16px;font-size:12px;line-height:16px;font-weight:500}
+.pre-terms-dialog .ux-sheet-footer button{height:44px;padding:0 12px}

@@ -1,0 +1,32 @@
+/* Source images retain the crop and slot geometry of Figma 3231:31076. */
+.pdp3231-crop{position:relative;width:100%;overflow:hidden}
+.pdp3231-crop>img{position:absolute;display:block;max-width:none}
+.pdp3231-information{position:relative;aspect-ratio:343/4101.092}
+.pdp3231-info-first{position:absolute;top:0;left:0;aspect-ratio:343/1552.313}
+.pdp3231-info-first>img{width:102.64%;height:100%;left:-.6%;top:0}
+.pdp3231-info-second{position:absolute;left:0;top:37.7407%;aspect-ratio:343/2553.312}
+.pdp3231-info-second>img{width:108.68%;height:100%;left:-3.57%;top:0}
+.pdp3231-care{aspect-ratio:343/156.286}
+.pdp3231-care>img{width:102.1%;height:954.05%;left:0;top:-829.49%}
+.pdp3231-shopping{aspect-ratio:343/444.696}
+.pdp3231-shopping>img{width:100%;height:328.41%;left:0;top:-197.77%}
+[data-product=pdp3231-demo] .pdp-accordion-content{padding-bottom:0}
+[data-product=pdp3231-demo] .pdp-description{border-top:1px solid #ededed}
+.pdp3231-recommend{margin:0 16px;padding-top:24px;display:flex;flex-direction:column;gap:16px}
+.pdp3231-recommend h3{font-size:12px;line-height:16px;font-weight:500}
+.pdp3231-look{width:100%;display:grid;grid-template-columns:221.97fr 119.964fr;grid-template-rows:1fr 1fr;gap:1.894px 2.73px;aspect-ratio:344.664/310.442}
+.pdp3231-look img{width:100%;height:100%;object-fit:cover;min-height:0}
+.pdp3231-look img:first-child{grid-row:1 / 3}
+.pdp3231-series{display:block;width:100%;border:0;padding:0;cursor:pointer}
+.pdp3231-series img{display:block;width:100%;height:auto}
+/* Plus turns into minus while the panel's height animates; both source icons stay. */
+.pdp-page .pdp-accordion-mark{position:relative;transform:none!important;transition:none}
+.pdp-page .pdp-accordion .pdp-accordion-mark :is(.is-open,.is-closed){position:absolute;inset:0;display:block!important;transform-origin:center;transition:transform 400ms cubic-bezier(.37,0,.63,1),opacity 300ms ease-in-out}
+.pdp-page .pdp-accordion .pdp-accordion-mark .is-closed{transform:rotate(0deg)!important;opacity:1}
+.pdp-page .pdp-accordion .pdp-accordion-mark .is-open{transform:rotate(-90deg)!important;opacity:0}
+.pdp-page .pdp-accordion:is([open]:not([data-expanded=false]),[data-expanded=true]) .pdp-accordion-mark .is-closed{transform:rotate(90deg)!important;opacity:0}
+.pdp-page .pdp-accordion:is([open]:not([data-expanded=false]),[data-expanded=true]) .pdp-accordion-mark .is-open{transform:rotate(0deg)!important;opacity:1}
+@media(prefers-reduced-motion:reduce){.pdp-page .pdp-accordion .pdp-accordion-mark :is(.is-open,.is-closed){transition:none}}
+/* Reserve the source series slot before its lazy-loaded artwork arrives. */
+.pdp3231-series{aspect-ratio:343/430.154;overflow:hidden}
+.pdp3231-series img{width:100%;height:100%;object-fit:cover}

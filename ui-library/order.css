@@ -170,3 +170,19 @@
 .vui-order-list-page .member-local-note{text-align:center}
 .vui-order-mode .home-indicator{height:24px}
 .vui-order-mode .home-indicator::after{content:none}
+
+/* Channel tabs · Figma 2894:22318. Store orders omit status filters. */
+.order-channel-tabs{display:flex;align-items:center;gap:24px;padding:24px 16px;border-bottom:1px solid #eee}
+.order-channel-tabs [role=tab]{font-size:16px;line-height:22px;font-weight:500;color:var(--vui-semantic-color-text-muted,#868686);cursor:pointer}
+.order-channel-tabs [aria-selected=true]{color:var(--vui-semantic-color-text,#333)}
+.order-channel-tabs button:focus-visible{outline:1px solid #333;outline-offset:6px}
+#order-channel-panel>.ux-tabs{border:0;padding:8px 16px;gap:24px;min-height:60px}
+#order-channel-panel>.ux-tabs>button{min-height:44px;line-height:16px;border:0;color:#868686}
+#order-channel-panel>.ux-tabs>button.selected{color:#333;font-weight:500}
+#order-channel-panel[aria-labelledby=order-channel-store]{padding-top:16px}
+.order-store-name{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:12px;font-size:10px;line-height:16px;color:#333}
+.order-store-name>span:first-child{color:#5a5a5a;flex:none}
+
+.order-list-products{display:grid;gap:20px;padding:20px 0 10px}
+.order-list-products .order22484-item p{margin:0}
+body.vui-order-mode:has(.vui-order-list-page) .ec-page-capsule>button[aria-label=首页]{width:16px}

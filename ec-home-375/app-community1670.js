@@ -13,9 +13,9 @@ const navIcons={
 };
 A.views.U22=()=>`<section class="community-entry" data-source-node="2075:25484" aria-label="Vuori 运动社区">
  <div class="community-entry-media" aria-hidden="true">
-  ${picture('img.jpg.webp?v=20261029-images-all','community-entry-background')}
-  ${picture('img1.jpg.webp?v=20261029-images-all','community-entry-background')}
-  ${picture('img2.jpg.webp?v=20261029-images-all','community-entry-crop')}
+  ${picture('img.jpg.webp?v=20261130-pages','community-entry-background')}
+  ${picture('img1.jpg.webp?v=20261130-pages','community-entry-background')}
+  ${picture('img2.jpg.webp?v=20261130-pages','community-entry-crop')}
  </div>
  <header class="community-entry-header">
   <div class="community-entry-status" aria-hidden="true"><span>9:41</span>${picture('imgCellularConnection.svg','community-entry-cell')}${picture('imgWifi.svg','community-entry-wifi')}<i class="community-entry-battery"><b></b></i>${picture('imgCap.svg','community-entry-cap')}</div>

@@ -1,15 +1,15 @@
 /* Hair accessories only. Product details are separate from the apparel fabric guide. */
 (function () {
   const fabrics = [
-    {id:'form', name:'BlissBlend Form™', photo:'fabric-blissblend-form.png.webp?v=20261029-images-all',
+    {id:'form', name:'BlissBlend Form™', photo:'fabric-blissblend-form.png.webp?v=20261130-pages',
       feel:'奶油般柔软，轻盈有弹性',
       function:'吸湿排汗，内侧隐藏式凝胶防滑条帮助发带贴合固定。',
       use:'轻度训练、工作室课程、全天舒适佩戴'},
-    {id:'dream', name:'DreamKnit™', photo:'fabric-dreamknit.png.webp?v=20261029-images-all',
+    {id:'dream', name:'DreamKnit™', photo:'fabric-dreamknit.png.webp?v=20261130-pages',
       feel:'超柔软，四向弹力，佩戴几乎无感',
       function:'吸湿排汗，长时间佩戴依然顺滑舒适。',
       use:'日常佩戴、通勤、轻度锻炼、球场运动或工作室课程'},
-    {id:'interlock', name:'BreatheInterlock™', photo:'fabric-breatheinterlock.png.webp?v=20261029-images-all',
+    {id:'interlock', name:'BreatheInterlock™', photo:'fabric-breatheinterlock.png.webp?v=20261130-pages',
       feel:'顺滑，富有支撑感的弹力针织',
       function:'吸湿排汗，凝胶防滑条帮助发带稳固贴合。',
       use:'训练、跑步、高强度工作室课程'},

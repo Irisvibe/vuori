@@ -1,0 +1,8 @@
+/* Light status/header surfaces: latest user rule, 2026-11-23.
+   Photo/dark headers use distinct component variants and retain their borders. */
+:root{--vui-component-navigation-light-border:#ededed}
+body #app-header :is(.capsule,.h753-capsule,.catalog-header-capsule,.bag1733-capsule,.pdp-nav-left,.pdp-native-capsule,.checkout-nav-left,.checkout-nav-menu,.vui-order-nav,.vui-order-menu,.payment-nav-left,.payment-nav-menu,.address-editor-nav,.address-editor-menu,.address-empty-nav,.address-empty-menu,.vui-capsule){border-color:var(--vui-component-navigation-light-border)}
+/* Supersede the older, more specific confirmation-page annotation. */
+body.checkout-confirmation-mode #app-header .checkout-nav-left{border-color:var(--vui-component-navigation-light-border)}
+/* Member center uses a photo backdrop and white foreground controls. */
+body:has(.m1725-screen) #app-header .capsule{border-color:rgb(255 255 255 / 33%)}

@@ -5,7 +5,7 @@
   const pager=()=>`<div class="h366-pagination" role="group" aria-label="首屏轮播分页">${[0,1].map(i=>`<button ${A.attr('kv366-select',{index:i})} aria-label="切换至第 ${i+1} 帧" aria-pressed="${i===0}"><i></i></button>`).join('')}</div>`;
   first=first.replace(/<button class="h344-progress"[\s\S]*?<\/button>/,pager());
   const second=first.replace('data-node-id="344:8055"','data-node-id="366:12016"')
-   .replace(/<img class="h344-kv-image"[^>]*>/,`<div class="h366-background" aria-hidden="true"><img src="assets/kv366/imgSection.png.webp?v=20261029-images-all" alt=""><img src="assets/kv366/imgSection1.png.webp?v=20261029-images-all" alt=""></div>`)
+   .replace(/<img class="h344-kv-image"[^>]*>/,`<div class="h366-background" aria-hidden="true"><img src="assets/kv366/imgSection.png.webp?v=20261130-pages" alt=""><img src="assets/kv366/imgSection1.png.webp?v=20261130-pages" alt=""></div>`)
    .replace(/<video[\s\S]*?<\/video>/,'')
    .replace('<h1><span>Bliss</span>Blend<span>™</span></h1>','<h1>BlissBlend™</h1>')
    .replace(/data-ux="h344-play"/g,'data-ux="kv366-auto"')
@@ -44,7 +44,7 @@
   };
   track.addEventListener('scroll',()=>{if(pending!==null){if(Math.abs(track.scrollLeft-pending*track.clientWidth)<2)pending=null;else return}const i=Math.round(track.scrollLeft/track.clientWidth);if(i!==index)sync(i)},{passive:true,signal});
   root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select((index+1)%2)}},{signal});
-  track.addEventListener('pointerdown',e=>{pending=null;if(e.pointerType!=='mouse'){stop();return}if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:track.scrollLeft,moved:false};stop()},{signal});
+  track.addEventListener('pointerdown',e=>{pending=null;if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:track.scrollLeft,moved:false};stop()},{signal});
   track.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-drag.y)){drag.moved=true;track.setPointerCapture(e.pointerId);track.classList.add('is-dragging')}if(drag.moved){e.preventDefault();track.scrollLeft=drag.left-dx}},{signal});
   const end=e=>{if(!drag)return;const d=drag;drag=null;track.classList.remove('is-dragging');if(d.moved){suppressClick=true;const direction=e.clientX-d.x;select(Math.abs(direction)>40?Math.max(0,Math.min(1,Math.round(d.left/track.clientWidth)+(direction<0?1:-1))):Math.round(d.left/track.clientWidth));if(track.hasPointerCapture(d.id))track.releasePointerCapture(d.id)}else schedule()};
   track.addEventListener('pointerup',end,{signal});track.addEventListener('pointercancel',()=>{if(!drag)return;drag=null;track.classList.remove('is-dragging');select(index)},{signal});

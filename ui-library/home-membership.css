@@ -1,0 +1,8 @@
+/* Figma 3316:26247; 48×66, image fill crop from the source node. */
+.page.home344>.home-membership{position:absolute;right:12px;bottom:134px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;width:48px;height:66px;margin:0;padding:0;border:0;background:transparent;color:#f8f8f8;font-family:'Aktiv Grotesk','Noto Sans CJK SC';font-size:12px;font-weight:400;line-height:16px;cursor:pointer;transition:bottom 180ms ease}
+.home-membership-icon{position:relative;display:block;flex:none;width:46px;height:46px;overflow:hidden}
+.home-membership-icon img{position:absolute;max-width:none;width:163.333%;height:163.333%;left:-31.6128%;top:-30.9416%;pointer-events:none}
+.page.home344>.home-membership[hidden]{display:none}
+.home-membership:focus-visible{outline:1px solid currentColor;outline-offset:4px;border-radius:2px}
+.export-mode .home-membership{display:none!important}
+@media(prefers-reduced-motion:reduce){.page.home344>.home-membership{transition:none}}

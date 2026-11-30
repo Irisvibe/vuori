@@ -1,0 +1,53 @@
+/* Figma 2894:17379: list-specific artwork and controls, not the activity landing. */
+.activity-list-mode .page>.system,.activity-list-mode #app-header,.activity-list-mode .page>.home-indicator,.activity-list-mode #app-nav{display:none!important}
+.activity-list-mode #app-content{height:100%;background:var(--vui-component-activity-list-bg);padding:0}
+.activity-list-page{min-height:100%;background:var(--vui-component-activity-list-bg);color:var(--vui-semantic-color-text);font-family:var(--vui-semantic-font-family);font-synthesis:none}
+.activity-list-header{height:88px;position:relative;background:var(--vui-component-activity-list-bg)}
+.activity-list-header img,.activity-list-filters img{display:block;max-width:none}
+.activity-list-status{position:relative;height:44px}
+.activity-list-status>span{position:absolute;left:20px;top:13px;width:54px;text-align:center;font-size:15px;line-height:18px;letter-spacing:-.3px;font-weight:500}
+.activity-list-signal{position:absolute;right:65px;top:16.667px}
+.activity-list-wifi{position:absolute;right:44.667px;top:16.333px}
+.activity-list-battery{position:absolute;right:17.67px;top:16.333px;width:22px;height:11.333px;border:1px solid #33333359;border-radius:2.667px}
+.activity-list-battery>b{position:absolute;top:1px;right:1px;width:18px;height:7.333px;border-radius:1.333px;background:var(--vui-semantic-color-text)}
+.activity-list-cap{position:absolute;right:15.34px;top:20px}
+.activity-list-page-capsule{position:absolute;left:16.71px;top:50.49px;width:68.398px;height:30.297px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #ffffff40;border-radius:20px;background:#00000026}
+.activity-list-page-capsule button{display:grid;place-items:center;width:18px;height:100%;cursor:pointer}
+.activity-list-page-capsule>i{height:12px;width:1px;background:#e9e9e540}
+.activity-list-wordmark{position:absolute;left:50%;top:44px;height:44px;transform:translateX(-50%);display:grid;place-items:center;cursor:pointer}
+.activity-list-system-capsule{position:absolute;top:50px;right:6px;width:87px;height:32px;border:.5px solid #ffffff40;border-radius:25px;background:#00000026}
+.activity-list-more{position:absolute;right:55px;top:12.5px}
+.activity-list-exit{position:absolute;right:13.5px;top:7px}
+.activity-list-system-capsule>i{position:absolute;right:43px;top:6.5px;height:18.5px;width:.5px;background:#ffffff40}
+.activity-list-controls{height:91px;box-sizing:border-box;padding:24px 16px 20px}
+.activity-theme-tabs{display:flex;gap:32px;height:1px;align-items:center;justify-content:space-between}
+.activity-theme-tabs>button{position:relative;flex:1;min-width:0;height:1px;display:flex;align-items:center;justify-content:center;font-size:10px;line-height:14px;font-weight:400;color:#3336;cursor:pointer;white-space:nowrap}
+.activity-theme-tabs>button::after{content:'';position:absolute;inset:-21px -4px}
+.activity-theme-tabs>button[aria-pressed=true]{font-size:12px;line-height:normal;font-weight:500;color:var(--vui-semantic-color-text)}
+.activity-theme-tabs .activity-theme-english{position:absolute;left:calc(50% + .92px);top:-27.5px;transform:translateX(-50%);font-size:32px;font-weight:500;line-height:normal;letter-spacing:-.64px;color:#f8f8f84d;pointer-events:none}
+.activity-list-filters{display:flex;margin:16px 8px 0;border-top:.5px solid #3333331a;padding-top:16px}
+.activity-list-filters>button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:0;height:14px;font-size:10px;line-height:14px;cursor:pointer;white-space:nowrap}
+.activity-list-cards{display:flex;flex-direction:column;gap:16px;padding:0 16px 64px}
+.activity-list-card{position:relative;isolation:isolate;height:var(--vui-component-activity-list-card-height);flex:none;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;overflow:hidden;border-radius:0;color:var(--vui-primitive-color-snow)}
+.activity-list-media{position:absolute;inset:0;width:100%;height:100%;z-index:-1;background:#333;cursor:pointer}
+.activity-list-media>img{display:block;width:100%;height:100%;object-fit:cover}
+.activity-list-shade{position:absolute;inset:0;background:#0003;pointer-events:none}
+.activity-list-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
+.activity-list-meta p{margin:0;font-size:12px;line-height:19.2px;font-weight:400}
+.activity-list-meta p:first-child{opacity:.7}
+.activity-list-meta p:last-child{font-weight:500}
+.activity-list-card .ux-badge{display:inline-block;flex:none;padding:2px 8px;border:0;border-radius:0;font-size:10px;line-height:16px;font-weight:500;background:var(--vui-primitive-color-cloud);color:var(--vui-semantic-color-text)}
+.activity-list-card .ux-badge.tier1{background:var(--vui-semantic-color-text);color:var(--vui-primitive-color-snow)}
+.activity-list-card .ux-badge.tier3{color:var(--vui-semantic-color-text-muted)}
+.activity-list-card.is-upcoming .ux-badge{border:.5px solid var(--vui-semantic-color-text-muted)}
+.activity-list-card.is-subscribed .ux-badge{border-color:var(--vui-semantic-color-border);background:var(--vui-primitive-color-snow)}
+.activity-list-copy{display:flex;flex-direction:column;gap:16px;pointer-events:none}
+.activity-list-copy h2{margin:0;font-size:20px;font-weight:500;line-height:22px;overflow-wrap:anywhere}
+.activity-list-copy p{margin:4px 0 0;font-size:10px;font-weight:400;line-height:14px;opacity:.7}
+.activity-list-action{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:12px 24px;border:0;border-radius:var(--vui-primitive-radius-subtle);font-size:12px;line-height:16px;font-weight:500;background:var(--vui-primitive-color-snow);color:var(--vui-semantic-color-text);cursor:pointer;pointer-events:auto}
+.activity-list-action:disabled{opacity:.5;cursor:default}
+.activity-list-home-indicator{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);width:140px;height:5px;border-radius:100px;background:var(--vui-primitive-color-snow);pointer-events:none;z-index:5}
+.activity-list-page button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.activity-list-media:focus-visible{outline:2px solid var(--vui-primitive-color-snow);outline-offset:-4px}
+.activity-list-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.activity-list-cards .ux-empty{color:var(--vui-semantic-color-text);min-height:240px}

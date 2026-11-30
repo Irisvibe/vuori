@@ -1,0 +1,24 @@
+/* Payment · 2894:21694; no change to confirmation or payment results. */
+.payment-design{background:var(--vui-primitive-color-snow);font-family:var(--vui-semantic-font-family);font-synthesis:none;min-height:100%}
+.payment-design-summary{padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.payment-design-amount{display:flex;align-items:baseline;white-space:nowrap;color:var(--vui-semantic-color-text);font-family:'Aktiv Grotesk'}
+.payment-design-amount>span{font-size:18px;line-height:24px;font-weight:400}
+.payment-design-amount>strong{font-size:32px;line-height:40px;font-weight:400}
+.payment-design-time{font-size:12px;line-height:16px;font-weight:400;color:var(--vui-semantic-color-text-secondary)}
+.payment-design-time [role=timer]{font-variant-numeric:tabular-nums}
+.payment-design-method{border-top:1px solid var(--vui-semantic-color-divider);padding:20px 16px;min-height:85px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:400}
+.payment-design-method>span{display:flex;align-items:center;gap:4px;min-height:44px}
+.payment-design-method img,.payment-design-mode #app-header img,.payment-system-icons img{width:auto;height:auto;max-width:none;display:block;flex:none}
+.payment-design .payment-design-bottom{margin-top:auto;position:sticky;bottom:0;gap:10px;padding:12px 16px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--vui-semantic-color-divider);background:var(--vui-primitive-color-snow);min-height:73px}
+.payment-design-total{min-width:61.453px;flex:none;display:flex;flex-direction:column}
+.payment-design-total>span{font-size:10px;line-height:16.5px;color:var(--vui-semantic-color-text-secondary)}
+.payment-design-total>strong{font-size:18px;line-height:23px;font-weight:500;white-space:nowrap}
+.payment-design .payment-design-bottom>.ux-btn{flex:1;min-width:0;min-height:44px;height:44px;padding:12px 16px;border-radius:2px;border:1px solid var(--vui-semantic-color-text);background:var(--vui-semantic-color-text);color:var(--vui-primitive-color-snow);font-size:12px;line-height:16px;font-weight:500}
+.payment-design-mode #app-header{display:flex;justify-content:space-between;height:47px;min-height:47px;padding:0 16px;border:0}
+.payment-system-icons{display:flex;align-items:center;gap:6px;height:15px}
+.payment-nav-left{display:flex;align-items:center;justify-content:center;gap:6px;width:68.398px;height:30.297px;border:1px solid #f2f2ee;border-radius:20px}
+.payment-nav-left button{width:18px;height:28px;display:grid;place-items:center;cursor:pointer}
+.payment-nav-left i{height:12px;width:1px;background:#e9e9e5}
+.payment-nav-menu{width:82px;height:30px;border:1px solid #f2f2ee;border-radius:20px;display:flex;align-items:center;justify-content:space-evenly}
+.payment-nav-menu i{width:1px;height:17px;background:#e9e9e5}
+.payment-design-amount{height:40px}

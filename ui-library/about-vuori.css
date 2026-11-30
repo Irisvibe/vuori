@@ -1,0 +1,20 @@
+.h344-home>.about-vuori3189{padding:48px 0 0;margin:0;display:flex;flex-direction:column;align-items:center;gap:32px;width:100%;overflow:hidden}
+.about-vuori-heading{width:calc(100% - 32px);height:28px;display:flex;align-items:center}
+.about-vuori-heading h2{margin:0;color:#333;font-size:20px;line-height:28px;font-weight:500}
+.about-vuori-scene{position:relative;width:100%;height:508px;isolation:isolate;overflow:hidden;color:#f8f8f8}
+.about-vuori-background{position:absolute;inset:0;overflow:hidden;z-index:-1;background:#333}
+.about-vuori-background>img{position:absolute;width:153.12%;height:112.64%;left:-26.56%;top:-12.64%;object-fit:cover;max-width:none}
+.about-vuori-background>i{position:absolute;inset:0;backdrop-filter:blur(50px);background:#0000004d}
+.about-vuori-scene[data-index="1"] .about-vuori-background>img{width:100%;height:216.18%;left:0;top:-30.06%;object-fit:fill}
+.about-vuori-rail{position:absolute;left:0;right:0;top:38px;height:238px;display:flex;gap:8px;padding:0 16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.about-vuori-rail::-webkit-scrollbar{display:none}
+.about-vuori-slide{position:relative;flex:0 0 calc(100vw - 32px);width:calc(100vw - 32px);max-width:343px;height:238px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.about-vuori-slide>img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.about-vuori-slide.portrait>img{position:absolute;top:-30.06%;left:0;height:216.18%;object-fit:fill}
+.about-vuori-copy{position:absolute;top:312px;left:16px;right:16px}
+.about-vuori-copy h3{font-size:16px;line-height:22px;font-weight:500;margin:0}
+.about-vuori-copy p{font-size:12px;line-height:20px;font-weight:400;margin:10px 0 0}
+.about-vuori-logo{display:flex;justify-content:center;padding:16px 0;margin-top:32px}
+.about-vuori-logo img{width:106.667px;height:24px;object-fit:cover;opacity:.35}
+.about-vuori3189>.h344-more{width:calc(100% - 32px);height:48px;min-height:48px;margin:0;border-radius:0;font-size:12px;line-height:16px;font-weight:500}
+@media(max-width:375px){.about-vuori-slide{flex-basis:calc(100vw - 32px)}}
