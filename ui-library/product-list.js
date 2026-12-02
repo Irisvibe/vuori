@@ -31,11 +31,11 @@
     return `<article class="plp-editorial">${image(src, alt)}<h2>${esc(title)}</h2><p>${esc(description)}</p>${action}</article>`;
   }
 
-  function card({ id, name, tone, src, fabric, price, previousPrice, label, exclusive, open = '', quickAdd, swatches = '' }) {
+  function card({ id, name, tone, src, fabric, price, previousPrice, label, labelKind, exclusive, open = '', quickAdd, swatches = '' }) {
     return `<article class="plp-product" data-pid="${esc(id)}">
       <div class="plp-product-photo">
         <button ${open} class="plp-product-link" aria-label="查看${esc(name)}">${image(src, name)}</button>
-        ${label ? `<span class="plp-card-label">${esc(label)}</span>` : ''}
+        ${label ? `<span class="plp-card-label${labelKind==='presale'?' is-presale':''}">${esc(label)}</span>` : ''}
         ${quickAdd ? `<button class="plp-card-add" type="button" ${quickAdd.attrs} aria-label="快速加购 ${esc(name)}" ${quickAdd.disabled ? 'disabled' : ''}>${image(quickAdd.icon, '', 'eager')}</button>` : ''}
       </div>
       <div class="plp-product-info">${swatches}
@@ -51,7 +51,11 @@
     return `<div class="ux-swatches" role="group" aria-label="选择商品颜色">${colors.map(([label,tone],index)=>`<button type="button" class="ux-swatch ${index===selected?'selected':''}" style="--tone:${esc(tone)}" ${attrs(index)} aria-label="${esc(label)}${unavailable.includes(index)?'，暂时缺货':''}" aria-pressed="${index===selected}" ${unavailable.includes(index)?'disabled':''}><i>${textures?.[index]?image(assetBase+textures[index]):''}</i>${unavailable.includes(index)?image(assetBase+'plp2894/imgVector1.svg','','eager'):''}</button>`).join('')}</div>`;
   }
 
-  function filterGroup({ key, label, options, open = false }) {
+  function filterGroup({ key, label, options, priceRange, open = false }) {
+    if(key==='price'&&priceRange){
+      const {min,max,low,high}=priceRange,number=n=>Number(n).toLocaleString('en-US');
+      return `<details class="plp-filter-group"${open?' open':''}><summary><span>${esc(label)}</span><span class="plp-filter-indicator" aria-hidden="true"></span></summary><div class="plp-price-range" data-min="${min}" data-max="${max}"><div class="plp-price-values"><label><span>¥</span><input type="text" inputmode="numeric" data-price-value="low" aria-label="最低价格" value="${number(low)}"></label><i aria-hidden="true"></i><label><span>¥</span><input type="text" inputmode="numeric" data-price-value="high" aria-label="最高价格" value="${number(high)}"></label></div><div class="plp-price-sliders"><div class="plp-price-track"></div><input type="range" min="${min}" max="${max}" step="1" value="${low}" data-price-range="low" aria-label="最低价格滑块"><input type="range" min="${min}" max="${max}" step="1" value="${high}" data-price-range="high" aria-label="最高价格滑块"></div></div></details>`;
+    }
     const colors = key === 'color';
     return `<details class="plp-filter-group"${open ? ' open' : ''}>
       <summary><span>${esc(label)}</span><span class="plp-filter-indicator" aria-hidden="true"></span></summary>

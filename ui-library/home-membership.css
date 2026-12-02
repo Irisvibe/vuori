@@ -1,8 +1,24 @@
-/* Figma 3316:26247; 48×66, image fill crop from the source node. */
-.page.home344>.home-membership{position:absolute;right:12px;bottom:134px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;width:48px;height:66px;margin:0;padding:0;border:0;background:transparent;color:#f8f8f8;font-family:'Aktiv Grotesk','Noto Sans CJK SC';font-size:12px;font-weight:400;line-height:16px;cursor:pointer;transition:bottom 180ms ease}
-.home-membership-icon{position:relative;display:block;flex:none;width:46px;height:46px;overflow:hidden}
-.home-membership-icon img{position:absolute;max-width:none;width:163.333%;height:163.333%;left:-31.6128%;top:-30.9416%;pointer-events:none}
+/* Home entry: 3408:23871 banner and 3409:24544 / 3410:26205 resting controls. */
+.page.home344>.home-membership{position:absolute;left:auto;right:15.5px;bottom:148px;z-index:3;display:block;width:48px;height:48px;margin:0;padding:0;overflow:hidden;border:0;border-radius:24px;background:rgb(90 90 90 / 80%);box-shadow:inset 0 0 0 .5px rgb(0 0 0 / 12%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#f8f8f8;font-family:'Aktiv Grotesk','Noto Sans CJK SC';font-size:12px;line-height:16px;text-align:left;cursor:pointer}
+.home-membership-logo{position:absolute;right:6.5px;top:50%;translate:0 -50%;width:35px;height:35px;transform-origin:50% 50%}
+.home-membership-logo>img{display:block;width:auto;height:auto;max-width:none;pointer-events:none}
+.home-membership-copy{position:absolute;left:16px;top:50%;translate:0 -50%;width:0;overflow:hidden;opacity:0;white-space:nowrap;font-size:12px;line-height:16px;font-weight:400}
+.home-membership-login{font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.home-membership-or{text-decoration:underline;text-underline-offset:2px}
 .page.home344>.home-membership[hidden]{display:none}
-.home-membership:focus-visible{outline:1px solid currentColor;outline-offset:4px;border-radius:2px}
+.page.home344>.home-membership{transition:opacity 400ms ease,visibility 0s}
+.page.home344>.home-membership.is-leaving-first-screen{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 400ms ease,visibility 0s 400ms}
+.home-membership:focus-visible{outline:1px solid #f8f8f8;outline-offset:4px}
+.page.home344>.h344-chat{left:auto;right:16px;bottom:208px;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgb(51 51 51 / 50%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);transition:opacity 500ms ease,translate 500ms cubic-bezier(.22,1,.36,1)}
+.page.home344>.h344-chat>img{display:block;width:auto;height:auto;max-width:none}
+.home-entry-pending .h344-kv-copy>*{animation:none!important;opacity:0;transform:translateY(10px)}
+.home-entry-pending .h344-kv-copy>button{pointer-events:none;visibility:hidden}
+.home-entry-pending .h344-media-controls{opacity:0;pointer-events:none;transition:none!important}
+.page.home344.home-entry-pending>.h344-chat{opacity:0;translate:0 6px;pointer-events:none;visibility:hidden}
+.home-entry-pending .home-membership[data-phase="entering"]{opacity:0}
+.page.home344 .h344-media-controls{transition:opacity 400ms ease}
+.page.home344 .h344-kv-copy>button{width:143px;min-width:143px;padding-inline:16px}
+.page.home344 .h344-kv-copy h1>span:last-child{font-size:24px;font-weight:400;line-height:30px;letter-spacing:-.72px}
 .export-mode .home-membership{display:none!important}
-@media(prefers-reduced-motion:reduce){.page.home344>.home-membership{transition:none}}
+@media(prefers-reduced-motion:reduce){.page.home344>.h344-chat,.page.home344 .h344-media-controls{transition:none}}
+@media(prefers-reduced-motion:reduce){.page.home344>.home-membership,.page.home344>.home-membership.is-leaving-first-screen{transition:none}}

@@ -91,7 +91,7 @@ function card(p,tones,newIds){
   id:p.id,name,tone,src,open:attr('plp-product',{id:p.id,color}),
   fabric:p.listCollection||(p.fabric&&!['日常','训练'].includes(p.fabric)?p.fabric+(p.fabric==='DreamKnit'?'™':''):''),
   price:p.price,previousPrice:p.compareAtPrice,
-  label:p.stock===0?'暂时售罄':p.listLabel||(newIds.has(p.id)?'新品推荐':''),exclusive:p.onlineExclusive===true,
+  label:p.stock===0?'暂时售罄':p.presale?'预售':p.listLabel||(newIds.has(p.id)?'新品推荐':''),labelKind:p.presale&&p.stock!==0?'presale':'',exclusive:p.onlineExclusive===true,
   quickAdd:{
    attrs:attr('sku',{pid:p.id,color}),
    icon:'assets/plp2894/imgIcon6.svg',

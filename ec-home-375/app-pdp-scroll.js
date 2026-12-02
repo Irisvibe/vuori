@@ -6,7 +6,7 @@ function sections(){const root=main()?.querySelector('.pdp-page');if(!root)retur
  return [{key:'info',label:'商品信息',element:find('商品信息','商品详情')},...(care?[{key:'care',label:'洗涤建议',element:care}]:[]),...(shopping?[{key:'shopping',label:'购物须知',element:shopping}]:[]),...(look?[{key:'look',label:'搭配推荐',element:look}]:[]),...(similar?[{key:'similar',label:'相似推荐',element:similar}]:[])];
 }
 function controls(){const page=document.querySelector('.page');if(A.route.id!=='U08'){page.querySelector('.pdp-back-top')?.remove();page.querySelector('.pdp-section-tabs')?.remove();lock=null;return;}
- if(!page.querySelector('.pdp-back-top')){const button=document.createElement('button');button.type='button';button.className='pdp-back-top';button.dataset.ux='pdp-back-top';button.setAttribute('aria-label','返回顶部');button.innerHTML='<img src="assets/pdp-sticky3287/back-top.svg" alt="">';page.append(button);}
+ if(!page.querySelector('.pdp-back-top')){const button=document.createElement('button');button.type='button';button.className='pdp-back-top';button.dataset.ux='pdp-back-top';button.setAttribute('aria-label','返回顶部');button.dataset.nodeId='3504:23600';button.innerHTML=A.backTopIcon;page.append(button);}
  let nav=page.querySelector('.pdp-section-tabs');if(!nav){nav=document.createElement('nav');nav.className='pdp-section-tabs';nav.setAttribute('aria-label','商品详情分类');nav.dataset.nodeId='3290:12305';page.append(nav);}
  const list=sections();if(nav.dataset.keys!==list.map(s=>s.key).join(',')){nav.dataset.keys=list.map(s=>s.key).join(',');nav.innerHTML=list.map(s=>`<button type="button" ${A.attr('pdp-section',{section:s.key})} aria-current="${s.key==='info'?'location':'false'}">${s.label}</button>`).join('');}
 }

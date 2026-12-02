@@ -22,7 +22,7 @@ H['remove-history']=({value},button)=>{
  }
 };H['load-more']=()=>{S.pageSize=Math.max(6,S.pageSize)+4;A.render(false)};
 A.listFilterKeys=['tag','gender','category','subcategory','size','color','fabric','scene','price','stock'];
-A.listFilterLabel=(key,value)=>key==='stock'?'仅看有货':key==='price'&&value==='under800'?'¥800 以下':value;
+A.listFilterLabel=(key,value)=>key==='stock'?'仅看有货':key==='price'?(value==='under800'?'¥800 以下':value.split(':').map(n=>A.money(Number(n))).join(' – ')):value;
 A.listMerchandisingTags=()=>{
  const sets=A.Catalog?.sets()||{};
  return {
@@ -65,7 +65,10 @@ A.filters=()=>{
  A.filterDraft=Object.fromEntries(A.listFilterKeys.map(key=>[key,A.q(key).split(',').filter(Boolean)]));
  const groups=options.map(([key,label,available])=>{
   const selected=A.filterDraft[key];
-  return {key,label,options:[...new Set([...available,...selected])].map(value=>({
+  const prices=products.map(p=>p.price).filter(Number.isFinite),min=Math.min(0,...prices),max=Math.max(100,...prices);
+  const saved=selected[0]==='under800'?[min,799]:(selected[0]||'').split(':').map(Number);
+  const low=selected.length?Math.max(min,Math.min(max,saved[0])):min,high=selected.length?Math.max(low,Math.min(max,saved[1])):max;
+  return {key,label,...(key==='price'?{priceRange:{min,max,low,high}}:{}),options:[...new Set([...available,...selected])].map(value=>({
    label:A.listFilterLabel(key,value),attrs:A.attr('filter-toggle',{key,value}),
    pressed:selected.includes(value),tone:tones.get(value)
   }))};
@@ -94,8 +97,24 @@ H['filter-reset']=()=>{
  Object.values(A.filterDraft).forEach(values=>values.splice(0));
  $('#ux-sheet').querySelectorAll('.plp-filter [aria-pressed]').forEach(button=>button.setAttribute('aria-pressed','false'));
  $('#ux-sheet').querySelector('.plp-stock-switch')?.setAttribute('aria-checked','false');
+ $('#ux-sheet .plp-price-range')?.querySelectorAll('[data-price-range],[data-price-value]').forEach(input=>{const root=input.closest('.plp-price-range'),value=input.dataset.priceRange==='low'||input.dataset.priceValue==='low'?Number(root.dataset.min):Number(root.dataset.max);input.value=input.type==='range'?value:value.toLocaleString('en-US');});
  updateFilterResult();
 };
+function updatePriceRange(event){
+ const input=event.target,side=input.dataset.priceRange||input.dataset.priceValue;
+ if(!side||!input.closest('.plp-price-range')||!A.filterDraft)return;
+ const root=input.closest('.plp-price-range'),min=Number(root.dataset.min),max=Number(root.dataset.max);
+ const lowInput=root.querySelector('[data-price-range="low"]'),highInput=root.querySelector('[data-price-range="high"]');
+ const parsed=Number(input.value.replace(/,/g,''));
+ const value=Number.isFinite(parsed)?Math.max(min,Math.min(max,Math.round(parsed))):Number(side==='low'?lowInput.value:highInput.value);
+ if(side==='low')lowInput.value=Math.min(value,Number(highInput.value));else highInput.value=Math.max(value,Number(lowInput.value));
+ const low=Number(lowInput.value),high=Number(highInput.value);
+ root.querySelector('[data-price-value="low"]').value=low.toLocaleString('en-US');root.querySelector('[data-price-value="high"]').value=high.toLocaleString('en-US');
+ lowInput.style.zIndex=low>=max?'3':'1';
+ A.filterDraft.price=low===min&&high===max?[]:[low+':'+high];updateFilterResult();
+}
+document.addEventListener('input',event=>{if(event.target.matches('[data-price-range]'))updatePriceRange(event)});
+document.addEventListener('change',event=>{if(event.target.matches('[data-price-value]'))updatePriceRange(event)});
 H['filter-apply']=()=>{
  const params=filterDraftParams();
  S.pageSize=4;

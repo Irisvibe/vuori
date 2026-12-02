@@ -70,7 +70,7 @@
 
 /* Home floating controls and scroll-aware bottom navigation. */
 .page.home344>.h344-chat{left:16px;right:auto;bottom:134px}
-.page.home344>.home-back-top,.page>.pdp-back-top{position:absolute;right:16px;bottom:104px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#333;cursor:pointer}
+.page.home344>.home-back-top,.page>.pdp-back-top{position:absolute;right:16px;bottom:104px;z-index:3;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:45.833px;background:rgb(51 51 51 / 50%);backdrop-filter:blur(1.833px);-webkit-backdrop-filter:blur(1.833px);color:#fff;cursor:pointer}
 .page.home344>.home-back-top[hidden],.page>.pdp-back-top[hidden]{display:none}
 .home344 #app-nav{transition:transform 180ms ease,opacity 180ms ease}
 .home344.home-tabs-scrolling #app-nav{transform:translateY(100%);opacity:0;pointer-events:none}
@@ -79,3 +79,14 @@
 
 /* Hide the hero sound control while retaining carousel pagination. */
 .h344-kv .h344-media-controls>button[data-ux="h344-mute"]{display:none}
+
+/* Figma3504:23600: keep the arrow SVG at its natural exported bounds. */
+.page.home344>.home-back-top>img,.page>.pdp-back-top>img{display:block;width:auto;height:auto;max-width:none;translate:0 -.375px}
+
+/* 3631:27154 / 3605:26873: homepage controls shown after the first KV. */
+.page.home344>.home-back-top,.page.home344>.home-scroll-support{position:absolute;right:16px;bottom:104px;z-index:3;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:22px;background:rgb(255 255 255 / 60%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);color:#333;cursor:pointer}
+.page.home344>.home-scroll-support{bottom:160px}
+.page.home344>.home-back-top[hidden],.page.home344>.home-scroll-support[hidden]{display:none}
+.page.home344>.home-back-top>img,.page.home344>.home-scroll-support>img{display:block;width:auto;height:auto;max-width:none;translate:none}
+.page.home344>.home-back-top:focus-visible,.page.home344>.home-scroll-support:focus-visible{outline:1px solid #333;outline-offset:3px}
+.export-mode .home-scroll-support{display:none!important}

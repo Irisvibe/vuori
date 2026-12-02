@@ -51,7 +51,14 @@
   const text={deposit:`请于${fullDate(p.depositDeadline)}前完成定金支付，逾期订单自动取消。`,waiting:`尾款支付尚未开始。请于${fullDate(p.balanceStart)}至${fullDate(p.balanceEnd)}支付尾款。`,balance:`尾款支付已开始，请于${fullDate(p.balanceEnd)}前完成支付。`,paid:`尾款已支付，预计在尾款支付后${p.shipHours}小时内发货。`,closed:p.closeReason==='balance-timeout'?'尾款支付已截止，订单已自动取消。已支付定金不予返还。':p.closeReason==='deposit-timeout'?'定金支付超时，订单已自动取消，未扣除定金。':'订单已取消，未扣除定金。'}[f];
   return `<div class="pre-notice" role="status" data-pre-phase="${f}"><strong>${e(status(o))}</strong><p>${e(text)}</p>${['waiting','balance'].includes(f)?'<p>尾款须单独支付，不与其他商品合并优惠；超时未付，订单自动取消，定金不予返还。</p>':''}</div>`;
  }
- function breakdown(o){const p=o.presale,f=phase(o);return `<section class="pre-breakdown" aria-label="预售付款明细">${[['定金',p.deposit,p.depositPaidAt?'已支付':f==='closed'?'已关闭':'待支付'],['预售优惠',p.discount||0,''],['尾款',p.balance,p.balancePaidAt?'已支付':f==='closed'?'已关闭':f==='waiting'||f==='deposit'?'未开始':'待支付']].map(([label,amount,state],i)=>`<div class="pre-stage ${state==='已支付'?'is-paid':''}"><i aria-hidden="true"></i><span>${label}${state?`<small>${state}</small>`:''}</span><strong>${i===1&&amount?'-':''}${money(amount)}</strong></div>`).join('')}</section>`}
+ function breakdown(o){
+  const p=o.presale,f=phase(o);
+  const steps=[{label:'定金',amount:p.deposit,state:p.depositPaidAt?'paid':f==='closed'?'closed':'current'},
+   {label:'尾款',amount:p.balance,state:p.balancePaidAt?'paid':f==='closed'?'closed':['waiting','deposit'].includes(f)?'locked':'current'}];
+  const labels={paid:'已支付',current:'待支付',locked:'未开始',closed:'已关闭'};
+  return `<section class="pre-breakdown" aria-label="预售付款明细"><ol class="pre-stepper" aria-label="分阶段付款进度">${steps.map((step,index)=>`<li class="pre-stage is-${step.state}" ${step.state==='current'?'aria-current="step"':''}><span class="pre-stage-marker" aria-hidden="true">${step.state==='paid'?A.icon('check'):step.state==='locked'?'<img src="assets/presale/lock.svg" alt="">':step.state==='closed'?A.icon('close'):''}</span><div class="pre-stage-content"><div class="pre-stage-heading"><span>${step.label}<small>${labels[step.state]}</small></span><strong>${money(step.amount)}</strong></div>${index===0?`<div class="pre-stage-adjustment"><span>预售优惠</span><span>${p.discount?'-':''}${money(p.discount||0)}</span></div>`:''}</div></li>`).join('')}</ol></section>`;
+ }
+
  function actions(o,card=false){const f=phase(o),inline=card?' inline':'';
   if(f==='deposit')return pending(o)?button('查询支付结果','pre-query',{id:o.id},inline):button('取消订单','cancel-order',{id:o.id},'outline'+inline)+button('支付定金','pre-pay',{id:o.id},inline);
   if(f==='waiting')return button('尾款未开始','pre-wait',{id:o.id},'outline'+inline);
